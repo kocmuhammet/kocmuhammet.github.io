@@ -34,8 +34,8 @@ function Projects() {
               description=" Farklı lojistik ve taşımacılık ihtiyaçlarını tek merkezden yöneten karar destek sistemi (DSS) tasarladım; AFAD acil durum lojistiği,
 şehir içi kurye rota planlaması, şehirler arası kargo ve hastaneler arası tıbbi ürün (kan, aşı, organ) taşımacılığı için optimizasyon
 algoritmaları geliştirdim."
-              ghLink="https://github.com/kocmuhammet/nexus"
-              demoLink="" // Eğer projenin canlı bir web sitesi varsa buraya linkini ekleyebilirsin
+              ghLink="https://github.com/kocmuhammet/nexus_kds"
+              demoLink="https://nexuskds.streamlit.app/" 
             />
           </Col>
           <Col md={4} className="project-card">
