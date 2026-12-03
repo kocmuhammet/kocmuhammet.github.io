@@ -9,6 +9,7 @@ import Footer from "./components/Footer";
 import Resume from "./components/Resume/ResumeNew";
 import { HashRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import Particle from "./components/Particle";
 
 // Stillerin içeri aktarılması
 import "./style.css";
@@ -38,6 +39,9 @@ function App() {
         
         {/* Her sayfada görünecek Üst Menü */}
         <Navbar />
+        
+        {/* Tüm sayfalarda görünecek Yıldız Arka Planı */}
+        <Particle />
         
         {/* Sayfa değiştiğinde en üste kaydırmayı sağlayan yardımcı bileşen */}
         <ScrollToTop />

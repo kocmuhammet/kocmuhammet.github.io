@@ -1,7 +1,5 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import homeLogo from "../../Assets/benhome.jpeg";
-import Particle from "../Particle";
 import Home2 from "./Home2";
 import Type from "./Type";
 import {
@@ -10,7 +8,7 @@ import {
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
 
-// 1. DİĞER SAYFALARI (BİLEŞENLERİ) İÇERİ AKTARIYORUZ
+// Diğer sayfa bileşenleri
 import About from "../About/About";
 import Projects from "../Projects/Projects";
 import Sertifika from "../Sertifika/sertifika";
@@ -20,12 +18,11 @@ function Home() {
   return (
     <section>
       <Container fluid className="home-section" id="home">
-        <Particle />
         <Container className="home-content">
-          <Row>
+          <Row className="align-items-center">
             <Col md={7} className="home-header">
               <h1 style={{ paddingBottom: 15 }} className="heading">
-                Merhaba {" "}
+                Merhaba{" "}
                 <span className="wave" role="img" aria-labelledby="wave">
                   👋🏻
                 </span>
@@ -41,34 +38,62 @@ function Home() {
               </div>
             </Col>
 
-            <Col md={5} style={{ paddingBottom: 20 }} className="text-center">
-              <img
-                src={homeLogo}
-                alt="home pic"
-                className="img-fluid home-logo-img"
-              />
+            <Col md={5} style={{ paddingBottom: 20 }}>
+              <div className="hero-code-card">
+                <div className="hero-code-header">
+                  <span className="code-dot red"></span>
+                  <span className="code-dot yellow"></span>
+                  <span className="code-dot green"></span>
+                  <span className="code-filename">muhammet.config.js</span>
+                </div>
+                <pre className="hero-code-body">
+                  <code>
+                    <span className="code-keyword">const</span>{" "}
+                    <span className="code-var">engineer</span> = {"{\n"}
+                    {"  "}
+                    <span className="code-key">name</span>:{" "}
+                    <span className="code-str">"Muhammet Koç"</span>,{"\n"}
+                    {"  "}
+                    <span className="code-key">role</span>:{" "}
+                    <span className="code-str">"Information Systems Eng."</span>,{"\n"}
+                    {"  "}
+                    <span className="code-key">university</span>:{" "}
+                    <span className="code-str">"Muğla Sıtkı Koçman Üni."</span>,{"\n"}
+                    {"  "}
+                    <span className="code-key">stack</span>: [
+                    <span className="code-str">"C#"</span>,{" "}
+                    <span className="code-str">"Python"</span>,{" "}
+                    <span className="code-str">"Flutter"</span>,{" "}
+                    <span className="code-str">"JS"</span>],{"\n"}
+                    {"  "}
+                    <span className="code-key">focus</span>:{" "}
+                    <span className="code-str">"Full-Stack & Optimization"</span>,{"\n"}
+                    {"  "}
+                    <span className="code-key">openToWork</span>:{" "}
+                    <span className="code-bool">true</span>
+                    {"\n};"}
+                  </code>
+                </pre>
+              </div>
             </Col>
           </Row>
         </Container>
       </Container>
-      
+
       {/* Kendimi Tanıtayım kısmı */}
       <Home2 />
 
-      
-
-      {/* 2. DİĞER SEKMELERİ ANA SAYFAYA ALT ALTA EKLİYORUZ... */}
+      {/* Diğer sekmeler */}
       <div id="about-section"><About /></div>
       <div id="projects-section"><Projects /></div>
       <div id="sertifika-section"><Sertifika /></div>
       <div id="resume-section"><Resume /></div>
 
-
       <Container>
         <Row style={{ paddingTop: "50px", paddingBottom: "80px" }}>
           <Col md={12} className="home-about-social">
             <h1>Sosyal Medya Hesaplarım</h1>
-            
+
             <ul className="home-about-social-links">
               <li className="social-icons">
                 <a
@@ -80,7 +105,7 @@ function Home() {
                   <AiFillGithub />
                 </a>
               </li>
-              
+
               <li className="social-icons">
                 <a
                   href="https://www.linkedin.com/in/muhammetkoc0"
@@ -91,6 +116,7 @@ function Home() {
                   <FaLinkedinIn />
                 </a>
               </li>
+
               <li className="social-icons">
                 <a
                   href="https://www.instagram.com/muhammet_koc_?igsh=MTY4c2JvMGJyaXE0eg=="
@@ -105,7 +131,6 @@ function Home() {
           </Col>
         </Row>
       </Container>
-
     </section>
   );
 }

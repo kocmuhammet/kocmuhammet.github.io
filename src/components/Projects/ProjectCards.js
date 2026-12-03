@@ -1,51 +1,122 @@
-import React from "react";
+import React, { useState } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
+import Modal from "react-bootstrap/Modal";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
 
 function ProjectCards(props) {
+  const [showPreview, setShowPreview] = useState(false);
+
   return (
-    <Card className="project-card-view h-100 d-flex flex-column">
-      <div className="project-img-wrapper">
-        <Card.Img variant="top" src={props.imgPath} alt={props.title} />
-      </div>
-
-      <Card.Body className="d-flex flex-column flex-grow-1">
-        <Card.Title className="project-card-title">{props.title}</Card.Title>
-        
-        <Card.Text className="project-card-text flex-grow-1">
-          {props.description}
-        </Card.Text>
-
-        {/* Butonları kartın en altına sabitleyen kapsayıcı */}
-        <div className="project-card-buttons mt-auto pt-3">
-          {props.ghLink && (
-            <Button
-              variant="primary"
-              href={props.ghLink}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <BsGithub /> &nbsp;
-              {props.isBlog ? "Blog" : "GitHub"}
-            </Button>
-          )}
-
-          {!props.isBlog && props.demoLink && (
-            <Button
-              variant="primary"
-              href={props.demoLink}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <CgWebsite /> &nbsp;
-              {"Canlı Site"}
-            </Button>
-          )}
+    <>
+      <Card className="project-card-view h-100 d-flex flex-column">
+        <div
+          className="project-img-wrapper"
+          onClick={() => setShowPreview(true)}
+          title="Görseli büyütmek için tıklayın"
+          style={{ cursor: "zoom-in" }}
+        >
+          <Card.Img variant="top" src={props.imgPath} alt={props.title} />
         </div>
-      </Card.Body>
-    </Card>
+
+        <Card.Body className="d-flex flex-column flex-grow-1">
+          <Card.Title className="project-card-title">{props.title}</Card.Title>
+
+          <Card.Text className="project-card-text flex-grow-1">
+            {props.description}
+          </Card.Text>
+
+          {/* Butonları kartın en altına sabitleyen kapsayıcı */}
+          <div className="project-card-buttons mt-auto pt-3">
+            {props.ghLink && (
+              <Button
+                variant="primary"
+                href={props.ghLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <BsGithub /> &nbsp;
+                {props.isBlog ? "Blog" : "GitHub"}
+              </Button>
+            )}
+
+            {!props.isBlog && props.demoLink && (
+              <Button
+                variant="primary"
+                href={props.demoLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <CgWebsite /> &nbsp;
+                {"Canlı Site"}
+              </Button>
+            )}
+          </div>
+        </Card.Body>
+      </Card>
+
+      {/* Fotoğrafa tıklandığında açılan büyük kart önizlemesi */}
+      <Modal
+        show={showPreview}
+        onHide={() => setShowPreview(false)}
+        size="lg"
+        centered
+        contentClassName="project-preview-modal"
+      >
+        <Modal.Header closeButton closeVariant="white" className="border-0 pb-2">
+          <Modal.Title style={{ fontSize: "1.2rem", color: "#F8FAFC" }}>
+            {props.title}
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body className="text-center pt-0 pb-4">
+          <img
+            src={props.imgPath}
+            alt={props.title}
+            className="img-fluid rounded mb-3"
+            style={{
+              maxHeight: "65vh",
+              border: "1px solid rgba(192, 132, 252, 0.35)",
+            }}
+          />
+          <p
+            style={{
+              color: "#CBD5E1",
+              fontSize: "0.95rem",
+              textAlign: "left",
+              marginBottom: "16px",
+              padding: "0 8px",
+            }}
+          >
+            {props.description}
+          </p>
+          <div className="d-flex justify-content-center gap-3">
+            {props.ghLink && (
+              <Button
+                variant="primary"
+                href={props.ghLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <BsGithub /> &nbsp;
+                {props.isBlog ? "Blog" : "GitHub"}
+              </Button>
+            )}
+            {!props.isBlog && props.demoLink && (
+              <Button
+                variant="primary"
+                href={props.demoLink}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <CgWebsite /> &nbsp;
+                {"Canlı Site"}
+              </Button>
+            )}
+          </div>
+        </Modal.Body>
+      </Modal>
+    </>
   );
 }
 

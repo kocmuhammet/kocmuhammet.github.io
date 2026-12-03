@@ -1,22 +1,22 @@
 html {
   --section-background-color: linear-gradient(
     to bottom left,
-    rgba(11, 15, 25, 0.94),
-    rgba(17, 24, 39, 0.98)
+    rgba(9, 9, 11, 0.94),
+    rgba(24, 24, 27, 0.98)
   );
 
   --image-gradient: linear-gradient(
     to bottom left,
-    rgba(11, 15, 25, 0.88),
-    rgba(17, 24, 39, 0.95)
+    rgba(9, 9, 11, 0.88),
+    rgba(24, 24, 27, 0.95)
   );
 
   --imp-text-color: #c084fc;
 }
 
 body {
-  background-color: #0B0F19 !important;
-  background-image: radial-gradient(circle at 50% 0%, #172033 0%, #0B0F19 70%) !important;
+  background-color: #09090B !important;
+  background-image: radial-gradient(circle at 50% 0%, #27272A 0%, #09090B 70%) !important;
 }
 
 .purple {
@@ -37,7 +37,7 @@ button:focus {
   width: 100%;
   height: 100%;
   z-index: 999999;
-  background-color: #0B0F19;
+  background-color: #09090B;
   background-image: url(./Assets/pre.svg);
   background-repeat: no-repeat;
   background-position: center;
@@ -60,7 +60,7 @@ button:focus {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0F172A;
+  background: #18181B;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -77,7 +77,7 @@ button:focus {
 /* Navbar Section */
 /* --------- */
 .sticky {
-  background-color: rgba(11, 15, 25, 0.82) !important;
+  background-color: rgba(9, 9, 11, 0.82) !important;
   transition: all 0.3s ease-out 0s !important;
   box-shadow: 0px 8px 20px 0px rgba(0, 0, 0, 0.35) !important;
   backdrop-filter: blur(14px) !important;
@@ -151,7 +151,7 @@ button:focus {
   .navbar {
     padding: 1rem 2rem !important;
     font-size: 1.4rem !important;
-    background-color: rgba(11, 15, 25, 0.95) !important;
+    background-color: rgba(9, 9, 11, 0.95) !important;
     backdrop-filter: blur(12px) !important;
   }
   .navbar-nav .nav-item a::after {
@@ -164,8 +164,8 @@ button:focus {
 }
 
 .logo {
-  height: 2.2em !important; /* Logoyu büyütmek için artır (örn: 2.2em veya 45px) */
-  width: auto !important;   /* Orantının bozulmaması için auto bırak */
+  height: 2.2em !important;
+  width: auto !important;
 }
 
 .navbar-nav .nav-link {
@@ -242,6 +242,8 @@ button:focus {
   background-size: cover !important;
   width: 100%;
   height: 100%;
+  z-index: 0 !important;
+  pointer-events: none !important;
 }
 
 .home-header {
@@ -250,7 +252,7 @@ button:focus {
 
 .home-section {
   position: relative;
-  z-index: -1;
+  z-index: 1;
   background-position: top center;
   background-repeat: no-repeat;
   padding-bottom: 30px !important;
@@ -397,11 +399,13 @@ button:focus {
 /* Footer */
 /* --------- */
 .footer {
-  background-color: #070A12;
+  background-color: #09090B;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   bottom: 0 !important;
   padding-top: 12px !important;
   padding-bottom: 10px !important;
+  position: relative;
+  z-index: 1;
 }
 
 .footer-copywright {
@@ -444,6 +448,7 @@ button:focus {
 /* --------- */
 .project-section {
   position: relative !important;
+  z-index: 1;
   padding-top: 150px !important;
   padding-bottom: 30px !important;
   background-color: transparent !important;
@@ -458,8 +463,8 @@ button:focus {
 }
 
 .project-card-view {
-  background-color: rgba(17, 24, 39, 0.78) !important;
-  border: 1px solid rgba(192, 132, 252, 0.22) !important;
+  background-color: rgba(24, 24, 27, 0.82) !important;
+  border: 1px solid rgba(192, 132, 252, 0.25) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
   backdrop-filter: blur(10px);
   border-radius: 12px !important;
@@ -484,8 +489,8 @@ button:focus {
 }
 
 .blog-card-view {
-  background-color: rgba(17, 24, 39, 0.78) !important;
-  border: 1px solid rgba(192, 132, 252, 0.22) !important;
+  background-color: rgba(24, 24, 27, 0.82) !important;
+  border: 1px solid rgba(192, 132, 252, 0.25) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
   color: #F8FAFC !important;
   transition: all 0.35s ease 0s !important;
@@ -552,6 +557,7 @@ button:focus {
 /* --------- */
 .about-section {
   position: relative !important;
+  z-index: 1;
   padding-top: 150px !important;
   padding-bottom: 30px !important;
   background-color: transparent !important;
@@ -565,7 +571,7 @@ button:focus {
   font-size: 1rem !important;
   margin: 15px !important;
   padding: 10px 20px !important;
-  background-color: rgba(17, 24, 39, 0.65) !important;
+  background-color: rgba(24, 24, 27, 0.82) !important;
   outline: 1.5px solid rgba(192, 132, 252, 0.35) !important;
   vertical-align: middle !important;
   text-align: center !important;
@@ -593,7 +599,7 @@ button:focus {
 
 .tech-icons:hover {
   transform: translateY(-3px) !important;
-  background-color: rgba(30, 41, 59, 0.85) !important;
+  background-color: #27272A !important;
   outline: 2px solid rgba(192, 132, 252, 0.85) !important;
 }
 
@@ -625,6 +631,7 @@ button:focus {
 /* --------- */
 .resume-section {
   position: relative !important;
+  z-index: 1;
   padding-top: 110px !important;
   padding-bottom: 30px !important;
   background-color: transparent !important;
@@ -702,7 +709,7 @@ button:focus {
   border-radius: 50px;
   left: -9px;
   top: 0;
-  background: #0B0F19;
+  background: #09090B;
   border: 2px solid #c084fc;
 }
 
@@ -763,7 +770,7 @@ button:focus {
 /* Mobil Menü Açıldığında (Collapse) Arka Plan */
 @media (max-width: 767px) {
   .navbar-collapse {
-    background-color: #111827 !important;
+    background-color: #18181B !important;
     border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 1rem;
     border-radius: 12px;
@@ -792,7 +799,7 @@ button:focus {
 /* MASAÜSTÜ (BİLGİSAYAR) VE GENEL AYARLAR    */
 /* ========================================= */
 .home-logo-img {
-  max-height: 380px !important; /* Varsayılan 450px; küçültmek için 350px-380px yapabilirsin */
+  max-height: 380px !important;
   width: auto !important;
   margin: 0 auto !important;
   display: block !important;
@@ -844,9 +851,8 @@ button:focus {
   }
 
   .home-logo-img {
-    max-height: 220px !important; /* Telefondaki boyut */
+    max-height: 220px !important;
   }
-}
 
   .myAvtar {
     justify-content: center !important;
@@ -909,7 +915,7 @@ button:focus {
     overflow-x: auto;
     padding-bottom: 15px;
     scrollbar-width: thin;
-    scrollbar-color: rgba(168, 85, 247, 0.85) #0F172A;
+    scrollbar-color: rgba(168, 85, 247, 0.85) #18181B;
   }
 }
 
@@ -927,10 +933,6 @@ button:focus {
   pointer-events: auto;
 }
 
-#tsparticles {
-  pointer-events: none !important;
-}
-
 /* ========================================= */
 /* PROJE KARTLARI HİZALAMA VE GÖRSEL AYARI   */
 /* ========================================= */
@@ -939,7 +941,7 @@ button:focus {
   height: 210px;
   overflow: hidden;
   border-bottom: 1px solid rgba(192, 132, 252, 0.2);
-  background-color: #0F172A;
+  background-color: #18181B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1012,4 +1014,168 @@ button:focus {
     max-width: 100%;
     width: 100%;
   }
+}
+
+/* ========================================= */
+/* GITHUB TAKVİMİ (KOD YAZDIĞIM GÜNLER)      */
+/* ========================================= */
+.github-calendar-container {
+  background-color: rgba(24, 24, 27, 0.82) !important;
+  border: 1px solid rgba(192, 132, 252, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 16px !important;
+  padding: 28px 32px !important;
+  margin-top: 20px !important;
+  margin-bottom: 40px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.35s ease !important;
+}
+
+.github-calendar-container:hover {
+  border-color: rgba(192, 132, 252, 0.55) !important;
+  box-shadow: 0 14px 32px rgba(168, 85, 247, 0.16) !important;
+}
+
+/* Takvimdeki beyaz boş günleri koyu Obsidian Zinc tonuna çevirir */
+.react-activity-calendar rect[data-level="0"] {
+  fill: #27272A !important;
+  stroke: rgba(255, 255, 255, 0.04) !important;
+}
+
+.react-activity-calendar rect[data-level="1"] {
+  fill: #4c1d95 !important;
+}
+
+.react-activity-calendar rect[data-level="2"] {
+  fill: #7e22ce !important;
+}
+
+.react-activity-calendar rect[data-level="3"] {
+  fill: #a855f7 !important;
+}
+
+.react-activity-calendar rect[data-level="4"] {
+  fill: #c084fc !important;
+}
+
+/* Alt bilgi ve ay yazıları */
+.react-activity-calendar text,
+.react-activity-calendar footer {
+  fill: #CBD5E1 !important;
+  color: #CBD5E1 !important;
+}
+
+/* ========================================= */
+/* KULLANDIĞIM ARAÇLAR & YETENEK ROZETLERİ    */
+/* ========================================= */
+.tech-icons {
+  background-color: rgba(24, 24, 27, 0.85) !important;
+  border: 1px solid rgba(192, 132, 252, 0.28) !important;
+  outline: none !important;
+  padding: 12px 24px !important;
+  border-radius: 50px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.tech-icons:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  background-color: rgba(39, 39, 42, 0.95) !important;
+  border-color: #c084fc !important;
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.25) !important;
+}
+
+.tech-icons-text {
+  font-weight: 500 !important;
+  letter-spacing: 0.3px !important;
+  color: #F8FAFC !important;
+}
+
+/* ========================================= */
+/* ANASAYFA KOD EDİTÖRÜ KARTI (HERO CARD)    */
+/* ========================================= */
+.hero-code-card {
+  background-color: rgba(24, 24, 27, 0.88) !important;
+  border: 1px solid rgba(192, 132, 252, 0.32) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-code-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(192, 132, 252, 0.75) !important;
+  box-shadow: 0 18px 42px rgba(168, 85, 247, 0.22) !important;
+}
+
+.hero-code-header {
+  background-color: rgba(9, 9, 11, 0.9);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.code-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.code-dot.red { background-color: #ef4444; }
+.code-dot.yellow { background-color: #f59e0b; }
+.code-dot.green { background-color: #10b981; }
+
+.code-filename {
+  margin-left: 8px;
+  font-size: 0.82rem;
+  color: #94A3B8;
+  font-family: monospace;
+}
+
+.hero-code-body {
+  margin: 0;
+  padding: 22px 20px;
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #E2E8F0;
+  overflow-x: auto;
+}
+
+.code-keyword { color: #c084fc; font-weight: 600; }
+.code-var { color: #38bdf8; }
+.code-key { color: #94A3B8; }
+.code-str { color: #a7f3d0; }
+.code-bool { color: #f472b6; font-weight: 600; }
+
+@media (max-width: 767px) {
+  .hero-code-card {
+    margin: 15px 10px 0 10px;
+  }
+  .hero-code-body {
+    font-size: 0.82rem;
+    padding: 16px;
+  }
+}
+
+/* ========================================= */
+/* PROJE FOTOĞRAF BÜYÜTME ÖNİZLEME MODALI    */
+/* ========================================= */
+.project-preview-modal {
+  background-color: rgba(24, 24, 27, 0.96) !important;
+  border: 1px solid rgba(192, 132, 252, 0.4) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(14px);
+  z-index: 10050 !important;
 }
