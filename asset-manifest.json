@@ -1,12 +1,12 @@
 {
   "files": {
     "main.css": "/static/css/main.4c10cab5.css",
-    "main.js": "/static/js/main.f9a89571.js",
+    "main.js": "/static/js/main.52de62fb.js",
     "static/js/453.ace21015.chunk.js": "/static/js/453.ace21015.chunk.js",
     "static/media/yz.jpg": "/static/media/yz.9d47c8380cc9df291b4c.jpg",
-    "static/media/logoqu.png": "/static/media/logoqu.4a7b655aa2284b0be0ab.png",
     "static/media/Muhammet_Koc_VBT.pdf": "/static/media/Muhammet_Koc_VBT.22ec7ef197e51fb6963d.pdf",
     "static/media/web.png": "/static/media/web.799f8d9034a7b70d0548.png",
+    "static/media/logoqu.png": "/static/media/logoqu.284f37e22ed983e68744.png",
     "static/media/nexus.png": "/static/media/nexus.bcb204e484d39a5e77f1.png",
     "static/media/benhome.jpeg": "/static/media/benhome.eebdef624b29466a8037.jpeg",
     "static/media/hukuk.png": "/static/media/hukuk.ab0c018da270a4107f2d.png",
@@ -41,11 +41,11 @@
     "static/media/Haskell.svg": "/static/media/Haskell.084122e02bec646ad186861642137932.svg",
     "static/media/Firebase.svg": "/static/media/Firebase.de3da3a4068963dd30fc0f885f170428.svg",
     "main.4c10cab5.css.map": "/static/css/main.4c10cab5.css.map",
-    "main.f9a89571.js.map": "/static/js/main.f9a89571.js.map",
+    "main.52de62fb.js.map": "/static/js/main.52de62fb.js.map",
     "453.ace21015.chunk.js.map": "/static/js/453.ace21015.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.4c10cab5.css",
-    "static/js/main.f9a89571.js"
+    "static/js/main.52de62fb.js"
   ]
 }
