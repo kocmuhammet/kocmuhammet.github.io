@@ -4,8 +4,10 @@
 
 body {
   margin: 0;
-  font-family: "PT Mono", monospace !important;
+  font-family: "Raleway", serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: linear-gradient(to left, rgb(27 20 41), rgb(20 15 35));
+  background-color: #0B0F19 !important;
+  background-image: radial-gradient(circle at 50% 0%, #172033 0%, #0B0F19 70%) !important;
+  color: #F8FAFC;
 }
