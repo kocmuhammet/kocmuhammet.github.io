@@ -1,38 +1,74 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import Tilt from "react-parallax-tilt";
+import { useLanguage } from "../../LanguageContext";
 
 function Home2() {
+  const { lang } = useLanguage();
+
   return (
     <Container fluid className="home-about-section" id="about">
       <Container>
         <Row className="align-items-center">
           <Col md={8} className="home-about-description">
             <h1 className="home2-heading">
-              Mühendislik <span className="purple"> Yaklaşımım </span>
+              {lang === "tr" ? (
+                <>
+                  Mühendislik <span className="purple"> Yaklaşımım </span>
+                </>
+              ) : (
+                <>
+                  Engineering <span className="purple"> Approach </span>
+                </>
+              )}
             </h1>
-            <p className="home-about-body">
-              Muğla Sıtkı Koçman Üniversitesi{" "}
-              <b className="purple">Bilişim Sistemleri Mühendisliği</b>{" "}
-              bölümünde eğitimime devam ediyorum. Yazılım süreçlerinde uçtan uca
-              ürün geliştirme odağıyla{" "}
-              <i>
-                <b className="purple">
-                  C#, Python, JavaScript, Flutter, SQL ve Node.js
-                </b>
-              </i>{" "}
-              teknolojileriyle ölçeklenebilir sistemler inşa ediyorum.
-              <br />
-              <br />
-              <b className="purple">CallMetric AI</b> bünyesinde tamamladığım
-              Yazılım Ar-Ge stajımda backend kod inceleme, KVKK uyumlu veri
-              maskeleme ve kalite güvence (QA) süreçlerinde aktif rol aldım.
-              <br />
-              <br />
-              Karar destek optimizasyon platformları, çapraz platform mobil
-              uygulamalar ve modern web mimarileri geliştirerek gerçek dünya
-              problemlerine somut çözümler üretmeye odaklanıyorum.
-            </p>
+            {lang === "tr" ? (
+              <p className="home-about-body">
+                Muğla Sıtkı Koçman Üniversitesi{" "}
+                <b className="purple">Bilişim Sistemleri Mühendisliği</b>{" "}
+                bölümünde eğitimime devam ediyorum. Yazılım süreçlerinde uçtan uca
+                ürün geliştirme odağıyla{" "}
+                <i>
+                  <b className="purple">
+                    C#, Python, JavaScript, Flutter, SQL ve Node.js
+                  </b>
+                </i>{" "}
+                teknolojileriyle ölçeklenebilir sistemler inşa ediyorum.
+                <br />
+                <br />
+                <b className="purple">CallMetric AI</b> bünyesinde tamamladığım
+                Yazılım Ar-Ge stajımda backend kod inceleme, KVKK uyumlu veri
+                maskeleme ve kalite güvence (QA) süreçlerinde aktif rol aldım.
+                <br />
+                <br />
+                Karar destek optimizasyon platformları, çapraz platform mobil
+                uygulamalar ve modern web mimarileri geliştirerek gerçek dünya
+                problemlerine somut çözümler üretmeye odaklanıyorum.
+              </p>
+            ) : (
+              <p className="home-about-body">
+                I am a senior{" "}
+                <b className="purple">Information Systems Engineering</b>{" "}
+                student at Muğla Sıtkı Koçman University, building scalable,
+                end-to-end software solutions with{" "}
+                <i>
+                  <b className="purple">
+                    C#, Python, JavaScript, Flutter, SQL, and Node.js.
+                  </b>
+                </i>
+                <br />
+                <br />
+                During my Software R&D internship at{" "}
+                <b className="purple">CallMetric AI</b>, I contributed to C#
+                backend code reviews, KVKK-compliant data masking
+                (pseudonymization), and QA testing workflows.
+                <br />
+                <br />
+                My core focus lies in decision support optimization platforms,
+                cross-platform mobile apps, and modern web architectures that
+                solve real-world operational challenges.
+              </p>
+            )}
           </Col>
           <Col md={4} className="myAvtar">
             <Tilt>

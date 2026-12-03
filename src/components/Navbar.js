@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
 import logo from "../Assets/logoqu.png";
 import Button from "react-bootstrap/Button";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ImBlog } from "react-icons/im";
 import {
   AiFillGithub,
@@ -13,20 +13,25 @@ import {
   AiOutlineUser,
 } from "react-icons/ai";
 import { CgFileDocument } from "react-icons/cg";
+import { MdLanguage } from "react-icons/md";
+import { useLanguage } from "../LanguageContext";
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
   const [navColour, updateNavbar] = useState(false);
+  const { lang, toggleLanguage } = useLanguage();
 
-  function scrollHandler() {
-    if (window.scrollY >= 20) {
-      updateNavbar(true);
-    } else {
-      updateNavbar(false);
+  useEffect(() => {
+    function scrollHandler() {
+      if (window.scrollY >= 20) {
+        updateNavbar(true);
+      } else {
+        updateNavbar(false);
+      }
     }
-  }
-
-  window.addEventListener("scroll", scrollHandler);
+    window.addEventListener("scroll", scrollHandler);
+    return () => window.removeEventListener("scroll", scrollHandler);
+  }, []);
 
   return (
     <Navbar
@@ -36,8 +41,7 @@ function NavBar() {
       className={navColour ? "sticky" : "navbar"}
     >
       <Container>
-        <Navbar.Brand href="/" className="d-flex">
-          {/* logo.png dosyanı Assets klasörüne eklemeyi unutma! */}
+        <Navbar.Brand as={Link} to="/" className="d-flex">
           <img src={logo} className="img-fluid logo" alt="brand" />
         </Navbar.Brand>
         <Navbar.Toggle
@@ -54,7 +58,8 @@ function NavBar() {
           <Nav className="ms-auto" defaultActiveKey="#home">
             <Nav.Item>
               <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Ana Sayfa
+                <AiOutlineHome style={{ marginBottom: "2px" }} />{" "}
+                {lang === "tr" ? "Ana Sayfa" : "Home"}
               </Nav.Link>
             </Nav.Item>
 
@@ -64,7 +69,8 @@ function NavBar() {
                 to="/about"
                 onClick={() => updateExpanded(false)}
               >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> Hakkımda
+                <AiOutlineUser style={{ marginBottom: "2px" }} />{" "}
+                {lang === "tr" ? "Hakkımda" : "About"}
               </Nav.Link>
             </Nav.Item>
 
@@ -77,7 +83,7 @@ function NavBar() {
                 <AiOutlineFundProjectionScreen
                   style={{ marginBottom: "2px" }}
                 />{" "}
-                Projelerim
+                {lang === "tr" ? "Projelerim" : "Projects"}
               </Nav.Link>
             </Nav.Item>
 
@@ -90,7 +96,7 @@ function NavBar() {
                 <AiOutlineFundProjectionScreen
                   style={{ marginBottom: "2px" }}
                 />{" "}
-                Sertifikalarım
+                {lang === "tr" ? "Sertifikalarım" : "Certificates"}
               </Nav.Link>
             </Nav.Item>
 
@@ -100,13 +106,14 @@ function NavBar() {
                 to="/resume"
                 onClick={() => updateExpanded(false)}
               >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> CV
+                <CgFileDocument style={{ marginBottom: "2px" }} />{" "}
+                {lang === "tr" ? "CV" : "Resume"}
               </Nav.Link>
             </Nav.Item>
 
             <Nav.Item>
               <Nav.Link
-               href="https://www.linkedin.com/in/muhammetkoc0"
+                href="https://www.linkedin.com/in/muhammetkoc0"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -114,15 +121,31 @@ function NavBar() {
               </Nav.Link>
             </Nav.Item>
 
-            {/* Sağ üstteki buton GitHub profiline yönlendiriyor */}
+            {/* TR / EN Dil Değiştirme Butonu */}
+            <Nav.Item className="fork-btn">
+              <Button
+                onClick={() => {
+                  toggleLanguage();
+                  updateExpanded(false);
+                }}
+                className="fork-btn-inner"
+                title={lang === "tr" ? "Switch to English" : "Türkçe'ye Geç"}
+              >
+                <MdLanguage style={{ fontSize: "1.2em", marginBottom: "2px" }} />{" "}
+                {lang === "tr" ? "EN" : "TR"}
+              </Button>
+            </Nav.Item>
+
+            {/* GitHub Profil Butonu */}
             <Nav.Item className="fork-btn">
               <Button
                 href="https://github.com/kocmuhammet"
                 target="_blank"
+                rel="noreferrer"
                 className="fork-btn-inner"
               >
                 <AiFillGithub style={{ fontSize: "1.2em" }} />{" "}
-                Profilim
+                {lang === "tr" ? "Profilim" : "GitHub"}
               </Button>
             </Nav.Item>
           </Nav>

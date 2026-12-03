@@ -4,9 +4,11 @@ import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
+import { useLanguage } from "../../LanguageContext";
 
 function ProjectCards(props) {
   const [showPreview, setShowPreview] = useState(false);
+  const { lang } = useLanguage();
 
   return (
     <>
@@ -14,7 +16,7 @@ function ProjectCards(props) {
         <div
           className="project-img-wrapper"
           onClick={() => setShowPreview(true)}
-          title="Görseli büyütmek için tıklayın"
+          title={lang === "tr" ? "Görseli büyütmek için tıklayın" : "Click to enlarge image"}
           style={{ cursor: "zoom-in" }}
         >
           <Card.Img variant="top" src={props.imgPath} alt={props.title} />
@@ -23,11 +25,21 @@ function ProjectCards(props) {
         <Card.Body className="d-flex flex-column flex-grow-1">
           <Card.Title className="project-card-title">{props.title}</Card.Title>
 
+          {/* Teknoloji Rozetleri (Tech Badges) */}
+          {props.tags && props.tags.length > 0 && (
+            <div className="project-tags-wrapper mb-3">
+              {props.tags.map((tag, index) => (
+                <span key={index} className="project-tech-badge">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
           <Card.Text className="project-card-text flex-grow-1">
             {props.description}
           </Card.Text>
 
-          {/* Butonları kartın en altına sabitleyen kapsayıcı */}
           <div className="project-card-buttons mt-auto pt-3">
             {props.ghLink && (
               <Button
@@ -49,7 +61,7 @@ function ProjectCards(props) {
                 rel="noreferrer"
               >
                 <CgWebsite /> &nbsp;
-                {"Canlı Site"}
+                {lang === "tr" ? "Canlı Site" : "Live Demo"}
               </Button>
             )}
           </div>
@@ -79,6 +91,15 @@ function ProjectCards(props) {
               border: "1px solid rgba(192, 132, 252, 0.35)",
             }}
           />
+          {props.tags && props.tags.length > 0 && (
+            <div className="project-tags-wrapper mb-3 justify-content-center">
+              {props.tags.map((tag, index) => (
+                <span key={index} className="project-tech-badge">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
           <p
             style={{
               color: "#CBD5E1",
@@ -110,7 +131,7 @@ function ProjectCards(props) {
                 rel="noreferrer"
               >
                 <CgWebsite /> &nbsp;
-                {"Canlı Site"}
+                {lang === "tr" ? "Canlı Site" : "Live Demo"}
               </Button>
             )}
           </div>

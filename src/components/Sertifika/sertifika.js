@@ -1,91 +1,150 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-// Eğer Particle bileşeninin yolu sendeki klasör yapısına göre farklıysa güncellemeyi unutma
-
-
-// 1. ADIM: Sertifika PDF dosyalarını buraya içe aktarıyoruz
-// Kendi dosyalarını Assets klasörüne ekleyip isimlerini burada güncelleyebilirsin.
+import Modal from "react-bootstrap/Modal";
 import sertifika1 from "../../Assets/Muhammet_Koc_VBT.pdf";
-
-// import sertifika2 from "../../Assets/003_Muhammet_Koç_Sertifika3.pdf"; // Yeni eklendikçe buradaki yorumu kaldırıp yolu belirtebilirsin
-
-import { AiOutlineDownload } from "react-icons/ai";
+import { AiOutlineDownload, AiOutlineEye } from "react-icons/ai";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import { useLanguage } from "../../LanguageContext";
 
-// PDF dosyasının tarayıcıda düzgün görünmesi için gerekli ayar
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 function Sertifika() {
   const [width, setWidth] = useState(1200);
+  const [activeCert, setActiveCert] = useState(null);
+  const { lang } = useLanguage();
 
-  // 2. ADIM: Sertifikalarımızı bir veri listesi (array) içinde tutuyoruz.
-  // Yeni bir sertifika eklemek için bu listeye yeni bir obje { ... } eklemen yeterli!
   const sertifikaListesi = [
-    { 
-      id: 1, 
-      baslik: "VBT Yazılım Aş. Staj Tamamlama Sertifikası", 
-      dosya: sertifika1 
+    {
+      id: 1,
+      baslikTr: "VBT Yazılım A.Ş. Staj Tamamlama Sertifikası",
+      baslikEn: "VBT Software Inc. Internship Completion Certificate",
+      kurum: "VBT Yazılım A.Ş.",
+      dosya: sertifika1,
     },
-   // { 
-   //   id: 2, 
-    //  baslik: "İleri Düzey Algoritma Sertifikası", 
-     // dosya: sertifika2 
-  //  },
-    // { id: 3, baslik: "Yeni Sertifika Adı", dosya: sertifika3 },
   ];
 
-  // Ekran genişliğini dinleyerek PDF'in boyutunu mobilde ve masaüstünde otomatik ayarlar
   useEffect(() => {
-    setWidth(window.innerWidth);
+    const handleResize = () => setWidth(window.innerWidth);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
     <div>
       <Container fluid className="resume-section">
-        
-        
-        {/* Sayfa Ana Başlığı */}
-        <h1 className="project-heading text-center" style={{ color: "white", marginBottom: "50px" }}>
-          Sahip Olduğum <strong className="purple">Sertifikalar</strong>
+        <h1
+          className="project-heading text-center"
+          style={{ color: "white", marginBottom: "50px" }}
+        >
+          {lang === "tr" ? (
+            <>
+              Sahip Olduğum <strong className="purple">Sertifikalar</strong>
+            </>
+          ) : (
+            <>
+              My <strong className="purple">Certificates</strong>
+            </>
+          )}
         </h1>
 
-        {/* 3. ADIM: Sertifikaları map() ile döndürüp ekrana basıyoruz */}
         <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
           {sertifikaListesi.map((sertifika) => (
-            
-            /* md={6} kodu sayesinde masaüstünde yan yana 2 sertifika sığar. */
-            <Col md={6} key={sertifika.id} className="mb-5 d-flex flex-column align-items-center">
-              
-              {/* Sertifika Başlığı */}
-              <h3 style={{ color: "white", marginBottom: "20px" }}>
-                {sertifika.baslik}
-              </h3>
+            <Col
+              md={6}
+              key={sertifika.id}
+              className="mb-5 d-flex flex-column align-items-center"
+            >
+              <div className="certificate-glass-card">
+                <span className="project-tech-badge mb-2">
+                  {sertifika.kurum}
+                </span>
+                <h4
+                  style={{
+                    color: "#F8FAFC",
+                    marginBottom: "20px",
+                    fontSize: "1.15rem",
+                    textAlign: "center",
+                  }}
+                >
+                  {lang === "tr" ? sertifika.baslikTr : sertifika.baslikEn}
+                </h4>
 
-              {/* PDF Önizleme Alanı */}
-              {/* Birden fazla PDF olacağı için boyutlarını biraz küçülttük (0.8 ve 0.5) */}
-              <div className="resume" style={{ marginBottom: "20px", overflow: "hidden" }}>
-                <Document file={sertifika.dosya} className="d-flex justify-content-center">
-                  <Page pageNumber={1} scale={width > 786 ? 0.8 : 0.5} />
-                </Document>
+                <div
+                  onClick={() => setActiveCert(sertifika)}
+                  title={
+                    lang === "tr"
+                      ? "Büyütmek için tıklayın"
+                      : "Click to enlarge"
+                  }
+                  style={{
+                    marginBottom: "20px",
+                    overflow: "hidden",
+                    cursor: "zoom-in",
+                    borderRadius: "8px",
+                  }}
+                >
+                  <Document
+                    file={sertifika.dosya}
+                    className="d-flex justify-content-center"
+                  >
+                    <Page pageNumber={1} scale={width > 786 ? 0.72 : 0.48} />
+                  </Document>
+                </div>
+
+                <div className="d-flex justify-content-center gap-3">
+                  <Button
+                    variant="primary"
+                    onClick={() => setActiveCert(sertifika)}
+                  >
+                    <AiOutlineEye />
+                    &nbsp;{lang === "tr" ? "Büyüt" : "Preview"}
+                  </Button>
+                  <Button
+                    variant="primary"
+                    href={sertifika.dosya}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <AiOutlineDownload />
+                    &nbsp;{lang === "tr" ? "İndir" : "Download"}
+                  </Button>
+                </div>
               </div>
-
-              {/* İndirme Butonu */}
-              <Button
-                variant="primary"
-                href={sertifika.dosya}
-                target="_blank"
-                style={{ maxWidth: "250px" }}
-              >
-                <AiOutlineDownload />
-                &nbsp;İndir
-              </Button>
-              
             </Col>
           ))}
         </Row>
       </Container>
+
+      {/* Sertifika Büyük Önizleme Modalı */}
+      <Modal
+        show={!!activeCert}
+        onHide={() => setActiveCert(null)}
+        size="lg"
+        centered
+        contentClassName="project-preview-modal"
+      >
+        <Modal.Header closeButton closeVariant="white" className="border-0 pb-2">
+          <Modal.Title style={{ fontSize: "1.15rem", color: "#F8FAFC" }}>
+            {activeCert &&
+              (lang === "tr" ? activeCert.baslikTr : activeCert.baslikEn)}
+          </Modal.Title>
+        </Modal.Header>
+        <Modal.Body className="text-center pt-0 pb-4">
+          {activeCert && (
+            <div style={{ overflowX: "auto" }}>
+              <Document
+                file={activeCert.dosya}
+                className="d-flex justify-content-center"
+              >
+                <Page pageNumber={1} scale={width > 786 ? 1.15 : 0.55} />
+              </Document>
+            </div>
+          )}
+        </Modal.Body>
+      </Modal>
     </div>
   );
 }

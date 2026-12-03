@@ -1,20 +1,34 @@
-import React from "react";
+import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import Home2 from "./Home2";
 import Type from "./Type";
 import {
   AiFillGithub,
   AiFillInstagram,
+  AiOutlineFundProjectionScreen,
+  AiOutlineCheck,
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
+import { CgFileDocument } from "react-icons/cg";
+import { FiCopy } from "react-icons/fi";
+import { useLanguage } from "../../LanguageContext";
 
-// Diğer sayfa bileşenleri
 import About from "../About/About";
 import Projects from "../Projects/Projects";
 import Sertifika from "../Sertifika/sertifika";
 import Resume from "../Resume/ResumeNew";
 
 function Home() {
+  const { lang } = useLanguage();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyContact = () => {
+    navigator.clipboard.writeText("https://www.linkedin.com/in/muhammetkoc0");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
   return (
     <section>
       <Container fluid className="home-section" id="home">
@@ -22,19 +36,31 @@ function Home() {
           <Row className="align-items-center">
             <Col md={7} className="home-header">
               <h1 style={{ paddingBottom: 15 }} className="heading">
-                Merhaba{" "}
+                {lang === "tr" ? "Merhaba" : "Hi There"}{" "}
                 <span className="wave" role="img" aria-labelledby="wave">
                   👋🏻
                 </span>
               </h1>
 
               <h1 className="heading-name">
-                Ben
+                {lang === "tr" ? "Ben" : "I'm"}
                 <strong className="main-name"> Muhammet </strong>
               </h1>
 
               <div className="typewriter-text">
                 <Type />
+              </div>
+
+              {/* Hızlı Aksiyon Butonları (CTA) */}
+              <div className="hero-cta-group">
+                <Link to="/project" className="btn btn-primary hero-cta-btn">
+                  <AiOutlineFundProjectionScreen style={{ marginRight: "8px", fontSize: "1.2rem" }} />
+                  {lang === "tr" ? "Projelerimi İncele" : "Explore Projects"}
+                </Link>
+                <Link to="/resume" className="btn hero-cta-btn-outline">
+                  <CgFileDocument style={{ marginRight: "8px", fontSize: "1.15rem" }} />
+                  {lang === "tr" ? "CV'yi Görüntüle" : "View Resume"}
+                </Link>
               </div>
             </Col>
 
@@ -75,15 +101,37 @@ function Home() {
                   </code>
                 </pre>
               </div>
+
+              {/* İstatistik Bandı */}
+              <div className="hero-stats-bar mt-3">
+                <div className="hero-stat-item">
+                  <span className="hero-stat-number">8+</span>
+                  <span className="hero-stat-label">
+                    {lang === "tr" ? "Yazılım Projesi" : "Projects"}
+                  </span>
+                </div>
+                <div className="hero-stat-divider"></div>
+                <div className="hero-stat-item">
+                  <span className="hero-stat-number">10+</span>
+                  <span className="hero-stat-label">
+                    {lang === "tr" ? "Teknoloji Yığını" : "Tech Stack"}
+                  </span>
+                </div>
+                <div className="hero-stat-divider"></div>
+                <div className="hero-stat-item">
+                  <span className="hero-stat-number">Ar-Ge</span>
+                  <span className="hero-stat-label">
+                    {lang === "tr" ? "Staj Deneyimi" : "R&D Internship"}
+                  </span>
+                </div>
+              </div>
             </Col>
           </Row>
         </Container>
       </Container>
 
-      {/* Kendimi Tanıtayım kısmı */}
       <Home2 />
 
-      {/* Diğer sekmeler */}
       <div id="about-section"><About /></div>
       <div id="projects-section"><Projects /></div>
       <div id="sertifika-section"><Sertifika /></div>
@@ -92,7 +140,36 @@ function Home() {
       <Container>
         <Row style={{ paddingTop: "50px", paddingBottom: "80px" }}>
           <Col md={12} className="home-about-social">
-            <h1>Sosyal Medya Hesaplarım</h1>
+            <h1>
+              {lang === "tr" ? "İletişim & Sosyal Medya" : "Connect With Me"}
+            </h1>
+            <p style={{ color: "#CBD5E1", fontSize: "1rem" }}>
+              {lang === "tr"
+                ? "İş birlikleri, yazılım projeleri ve staj/iş fırsatları için bana ulaşabilirsiniz."
+                : "Feel free to reach out for collaborations, software projects, or career opportunities."}
+            </p>
+
+            {/* Tek Tıkla İletişim Linki Kopyalama */}
+            <div className="mb-4 mt-3">
+              <button
+                onClick={handleCopyContact}
+                className="contact-copy-btn"
+              >
+                {copied ? (
+                  <>
+                    <AiOutlineCheck style={{ color: "#10b981", marginRight: "8px" }} />
+                    {lang === "tr"
+                      ? "LinkedIn Profil Bağlantısı Kopyalandı!"
+                      : "LinkedIn Profile Link Copied!"}
+                  </>
+                ) : (
+                  <>
+                    <FiCopy style={{ marginRight: "8px" }} />
+                    linkedin.com/in/muhammetkoc0
+                  </>
+                )}
+              </button>
+            </div>
 
             <ul className="home-about-social-links">
               <li className="social-icons">
