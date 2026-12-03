@@ -964,3 +964,88 @@ button:focus {
 #tsparticles {
   pointer-events: none !important;
 }
+
+
+
+/* Proje Kartları Görsel Sabitleme */
+.project-img-wrapper {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(200, 137, 230, 0.25);
+  background-color: #161024;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Görselleri oranını bozmadan kutuya sığdırır */
+  padding: 0 !important;
+  border-radius: 0 !important;
+  transition: transform 0.3s ease;
+}
+
+.project-card-view:hover .project-img-wrapper img {
+  transform: scale(1.04);
+}
+
+/* Başlık ve Açıklama Düzeni */
+.project-card-title {
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 12px !important;
+  min-height: 2.8em; /* 1 satır ve 2 satır başlıkları aynı hizada tutar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-card-text {
+  text-align: left !important; /* Kelimeler arasındaki devasa boşlukları kaldırır */
+  font-size: 0.94rem !important;
+  line-height: 1.6 !important;
+  color: #e2dce8 !important;
+}
+
+/* Buton Hizalama ve Mobil Uyum */
+.project-card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.project-card-buttons .btn {
+  flex: 1 1 auto;
+  max-width: 155px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* Tablet ve Mobil Ekran Düzenlemeleri */
+@media (max-width: 768px) {
+  .project-card {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    margin-bottom: 24px;
+  }
+
+  .project-img-wrapper {
+    height: 190px;
+  }
+
+  .project-card-title {
+    min-height: auto;
+    font-size: 1.15rem !important;
+  }
+
+  .project-card-buttons .btn {
+    max-width: 100%;
+    width: 100%; /* Mobilde butonlar alt alta tam genişlikte ve rahat tıklanır olur */
+  }
+}

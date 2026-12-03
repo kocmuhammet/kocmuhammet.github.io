@@ -6,45 +6,44 @@ import { BsGithub } from "react-icons/bs";
 
 function ProjectCards(props) {
   return (
-    <Card className="project-card-view" style={{ position: "relative", zIndex: 2 }}>
-      <Card.Img variant="top" src={props.imgPath} alt="card-img" />
-      <Card.Body>
-        <Card.Title>{props.title}</Card.Title>
-        <Card.Text style={{ textAlign: "justify" }}>
+    <Card className="project-card-view h-100 d-flex flex-column">
+      <div className="project-img-wrapper">
+        <Card.Img variant="top" src={props.imgPath} alt={props.title} />
+      </div>
+
+      <Card.Body className="d-flex flex-column flex-grow-1">
+        <Card.Title className="project-card-title">{props.title}</Card.Title>
+        
+        <Card.Text className="project-card-text flex-grow-1">
           {props.description}
         </Card.Text>
 
-        {props.ghLink && (
-          <Button
-            variant="primary"
-            href={props.ghLink}
-            target="_blank"
-            rel="noreferrer"
-            style={{ position: "relative", zIndex: 3 }}
-          >
-            <BsGithub /> &nbsp;
-            {props.isBlog ? "Blog" : "GitHub"}
-          </Button>
-        )}
-        {"\n"}
-        {"\n"}
+        {/* Butonları kartın en altına sabitleyen kapsayıcı */}
+        <div className="project-card-buttons mt-auto pt-3">
+          {props.ghLink && (
+            <Button
+              variant="primary"
+              href={props.ghLink}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <BsGithub /> &nbsp;
+              {props.isBlog ? "Blog" : "GitHub"}
+            </Button>
+          )}
 
-        {!props.isBlog && props.demoLink && (
-          <Button
-            variant="primary"
-            href={props.demoLink}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              marginTop: props.ghLink ? "10px" : "0px",
-              position: "relative",
-              zIndex: 3,
-            }}
-          >
-            <CgWebsite /> &nbsp;
-            {"Canlı Site Link"}
-          </Button>
-        )}
+          {!props.isBlog && props.demoLink && (
+            <Button
+              variant="primary"
+              href={props.demoLink}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <CgWebsite /> &nbsp;
+              {"Canlı Site"}
+            </Button>
+          )}
+        </div>
       </Card.Body>
     </Card>
   );
