@@ -11,6 +11,7 @@ import { HashRouter as Router, Route, Routes, Navigate } from "react-router-dom"
 import ScrollToTop from "./components/ScrollToTop";
 import Particle from "./components/Particle";
 import { LanguageProvider } from "./LanguageContext";
+import AiChatBot from "./components/AiChatBot";
 
 import "./style.css";
 import "./App.css";
@@ -46,6 +47,7 @@ function App() {
           </Routes>
 
           <Footer />
+          <AiChatBot />
         </div>
       </Router>
     </LanguageProvider>
