@@ -3,6 +3,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import Home2 from "./Home2";
 import Type from "./Type";
+import ContactForm from "../ContactForm";
 import {
   AiFillGithub,
   AiFillInstagram,
@@ -35,6 +36,14 @@ function Home() {
         <Container className="home-content">
           <Row className="align-items-center">
             <Col md={7} className="home-header">
+              {/* Canlı Müsaitlik Durumu Rozeti */}
+              <div className="open-to-work-badge mb-3">
+                <span className="pulse-green-dot"></span>
+                {lang === "tr"
+                  ? "Yazılım Mühendisliği & Staj Fırsatlarına Açık"
+                  : "Open to Software Engineering & R&D Roles"}
+              </div>
+
               <h1 style={{ paddingBottom: 15 }} className="heading">
                 {lang === "tr" ? "Merhaba" : "Hi There"}{" "}
                 <span className="wave" role="img" aria-labelledby="wave">
@@ -54,11 +63,15 @@ function Home() {
               {/* Hızlı Aksiyon Butonları (CTA) */}
               <div className="hero-cta-group">
                 <Link to="/project" className="btn btn-primary hero-cta-btn">
-                  <AiOutlineFundProjectionScreen style={{ marginRight: "8px", fontSize: "1.2rem" }} />
+                  <AiOutlineFundProjectionScreen
+                    style={{ marginRight: "8px", fontSize: "1.2rem" }}
+                  />
                   {lang === "tr" ? "Projelerimi İncele" : "Explore Projects"}
                 </Link>
                 <Link to="/resume" className="btn hero-cta-btn-outline">
-                  <CgFileDocument style={{ marginRight: "8px", fontSize: "1.15rem" }} />
+                  <CgFileDocument
+                    style={{ marginRight: "8px", fontSize: "1.15rem" }}
+                  />
                   {lang === "tr" ? "CV'yi Görüntüle" : "View Resume"}
                 </Link>
               </div>
@@ -137,8 +150,9 @@ function Home() {
       <div id="sertifika-section"><Sertifika /></div>
       <div id="resume-section"><Resume /></div>
 
+      {/* İletişim Formu & Sosyal Medya Alanı */}
       <Container>
-        <Row style={{ paddingTop: "50px", paddingBottom: "80px" }}>
+        <Row style={{ paddingTop: "50px", paddingBottom: "70px" }}>
           <Col md={12} className="home-about-social">
             <h1>
               {lang === "tr" ? "İletişim & Sosyal Medya" : "Connect With Me"}
@@ -151,13 +165,12 @@ function Home() {
 
             {/* Tek Tıkla İletişim Linki Kopyalama */}
             <div className="mb-4 mt-3">
-              <button
-                onClick={handleCopyContact}
-                className="contact-copy-btn"
-              >
+              <button onClick={handleCopyContact} className="contact-copy-btn">
                 {copied ? (
                   <>
-                    <AiOutlineCheck style={{ color: "#10b981", marginRight: "8px" }} />
+                    <AiOutlineCheck
+                      style={{ color: "#10b981", marginRight: "8px" }}
+                    />
                     {lang === "tr"
                       ? "LinkedIn Profil Bağlantısı Kopyalandı!"
                       : "LinkedIn Profile Link Copied!"}
@@ -171,7 +184,10 @@ function Home() {
               </button>
             </div>
 
-            <ul className="home-about-social-links">
+            {/* Doğrudan Mesaj Formu */}
+            <ContactForm />
+
+            <ul className="home-about-social-links mt-4">
               <li className="social-icons">
                 <a
                   href="https://github.com/kocmuhammet"

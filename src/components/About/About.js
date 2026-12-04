@@ -4,6 +4,7 @@ import Github from "./Github";
 import Techstack from "./Techstack";
 import Aboutcard from "./AboutCard";
 import Toolstack from "./Toolstack";
+import Timeline from "./Timeline";
 import { useLanguage } from "../../LanguageContext";
 
 function About() {
@@ -18,7 +19,7 @@ function About() {
             style={{
               justifyContent: "center",
               paddingTop: "30px",
-              paddingBottom: "50px",
+              paddingBottom: "30px",
             }}
           >
             <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
@@ -29,6 +30,9 @@ function About() {
             <Aboutcard />
           </Col>
         </Row>
+
+        {/* Deneyim ve Eğitim Zaman Çizelgesi */}
+        <Timeline />
 
         <h1 className="project-heading">
           {lang === "tr" ? (

@@ -25,6 +25,22 @@ function Projects() {
       descEn:
         "Designed a Decision Support System (DSS) managing multi-modal logistics; implemented AHP, TOPSIS, TSP, and K-Means optimization algorithms for disaster relief, urban courier routing, intercity cargo, and medical cold-chain transport.",
       tags: ["Python", "Streamlit", "AHP & TOPSIS", "TSP", "K-Means", "Folium"],
+      caseStudyTr: {
+        problem:
+          "Çok modlu acil durum ve tıbbi lojistik süreçlerinde manuel rota ve tesis seçiminin zaman kaybına yol açması.",
+        architecture:
+          "Python ve Streamlit üzerinde AHP/TOPSIS çok kriterli karar verme, TSP rota optimizasyonu ve K-Means kümeleme modülleri.",
+        impact:
+          "4 farklı lojistik senaryosunda interaktif harita (Folium/Pydeck) destekli anlık karar ve rota simülasyonu sağlandı.",
+      },
+      caseStudyEn: {
+        problem:
+          "Manual facility selection and routing delays in multi-modal emergency and medical cold-chain logistics.",
+        architecture:
+          "Multi-module Python & Streamlit platform integrating AHP/TOPSIS, TSP routing optimization, and K-Means clustering.",
+        impact:
+          "Delivered real-time interactive Folium/Pydeck map simulations across 4 critical logistics scenarios.",
+      },
       ghLink: "https://github.com/kocmuhammet/nexus_kds",
       demoLink: "https://nexuskds.streamlit.app/",
     },
@@ -39,6 +55,22 @@ function Projects() {
       descEn:
         "Developed a cross-platform mobile application analyzing real-time weather metrics and smartwatch biometric data using an ASHRAE 55-inspired algorithm to provide personalized daily clothing recommendations.",
       tags: ["Flutter", "Dart", "Riverpod", "Firebase", "Open-Meteo API"],
+      caseStudyTr: {
+        problem:
+          "Standart hava durumu uygulamalarının kişisel biyometrik farklılıkları, yaş/VKİ ve fiziksel aktivite düzeyini hesaba katmaması.",
+        architecture:
+          "Flutter & Riverpod mimarisi, Cloud Firestore gerçek zamanlı senkronizasyon ve anahtarsız Open-Meteo hava/UV API entegrasyonu.",
+        impact:
+          "Adım sayısı, nabız ve anlık meteorolojik verilere göre kişiselleştirilmiş katmanlı giyim önerisi sunan mobil ürün.",
+      },
+      caseStudyEn: {
+        problem:
+          "Generic weather forecasts ignore personal biometric metrics, metabolic rate, and physical activity levels.",
+        architecture:
+          "Flutter & Riverpod state management, Cloud Firestore backend, and keyless Open-Meteo weather/AQI pipeline.",
+        impact:
+          "Delivered personalized daily outfit recommendations calibrated to step count, heart rate, and micro-climate data.",
+      },
       ghLink: "https://github.com/kocmuhammet/isil_konfor",
       demoLink: "",
     },
@@ -53,6 +85,22 @@ function Projects() {
       descEn:
         "Designed and developed a modular 3-part corporate legal website featuring a legal blog, practice area overviews, and responsive client contact channels.",
       tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+      caseStudyTr: {
+        problem:
+          "Kişisel avukatlık profili, kurumsal ofis tanıtımı ve güncel hukuk makalelerinin tek çatı altında güven veren bir arayüzle sunulması ihtiyacı.",
+        architecture:
+          "Semantik HTML5, özel CSS3 grid mimarisi ve mobil uyumlu 3 modüllü ön yüz yapısı.",
+        impact:
+          "zehrabegumyildiz.av.tr alan adıyla canlıya alınarak müvekkil erişimi ve kurumsal dijital görünürlük sağlandı.",
+      },
+      caseStudyEn: {
+        problem:
+          "Need for a unified, trustworthy digital presence combining attorney profile, practice areas, and legal articles.",
+        architecture:
+          "Semantic HTML5, custom CSS3 responsive architecture, and a 3-module frontend layout.",
+        impact:
+          "Deployed live at zehrabegumyildiz.av.tr, streamlining client inquiries and corporate credibility.",
+      },
       ghLink: "https://github.com/kocmuhammet/huhuk-sitesi",
       demoLink: "https://zehrabegumyildiz.av.tr/",
     },
@@ -185,6 +233,9 @@ function Projects() {
                 title={lang === "tr" ? project.titleTr : project.titleEn}
                 description={lang === "tr" ? project.descTr : project.descEn}
                 tags={project.tags}
+                caseStudy={
+                  lang === "tr" ? project.caseStudyTr : project.caseStudyEn
+                }
                 ghLink={project.ghLink}
                 demoLink={project.demoLink}
               />

@@ -121,6 +121,23 @@ function NavBar() {
               </Nav.Link>
             </Nav.Item>
 
+            {/* Hızlı Komut Paleti Kısayol Rozeti */}
+            <Nav.Item className="d-none d-lg-flex align-items-center ms-2">
+              <span
+                className="navbar-kbd-hint"
+                onClick={() =>
+                  window.dispatchEvent(
+                    new KeyboardEvent("keydown", { key: "k", ctrlKey: true })
+                  )
+                }
+                title={
+                  lang === "tr" ? "Hızlı Komut Paleti" : "Quick Command Palette"
+                }
+              >
+                Ctrl + K
+              </span>
+            </Nav.Item>
+
             {/* TR / EN Dil Değiştirme Butonu */}
             <Nav.Item className="fork-btn">
               <Button

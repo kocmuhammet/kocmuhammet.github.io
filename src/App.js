@@ -7,11 +7,14 @@ import Projects from "./components/Projects/Projects";
 import Sertifika from "./components/Sertifika/sertifika";
 import Footer from "./components/Footer";
 import Resume from "./components/Resume/ResumeNew";
-import { HashRouter as Router, Route, Routes, Navigate } from "react-router-dom";
+import NotFound from "./components/NotFound";
+import { HashRouter as Router, Route, Routes } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import Particle from "./components/Particle";
 import { LanguageProvider } from "./LanguageContext";
 import AiChatBot from "./components/AiChatBot";
+import ScrollEnhancements from "./components/ScrollEnhancements";
+import CommandPalette from "./components/CommandPalette";
 
 import "./style.css";
 import "./App.css";
@@ -33,7 +36,9 @@ function App() {
       <Router>
         <Preloader load={load} />
         <div className="App" id={load ? "no-scroll" : "scroll"}>
+          <CommandPalette />
           <Navbar />
+          <ScrollEnhancements />
           <Particle />
           <ScrollToTop />
 
@@ -43,7 +48,7 @@ function App() {
             <Route path="/sertifika" element={<Sertifika />} />
             <Route path="/about" element={<About />} />
             <Route path="/resume" element={<Resume />} />
-            <Route path="*" element={<Navigate to="/" />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
 
           <Footer />

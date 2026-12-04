@@ -16,7 +16,11 @@ function ProjectCards(props) {
         <div
           className="project-img-wrapper"
           onClick={() => setShowPreview(true)}
-          title={lang === "tr" ? "Görseli büyütmek için tıklayın" : "Click to enlarge image"}
+          title={
+            lang === "tr"
+              ? "Görseli büyütmek için tıklayın"
+              : "Click to enlarge image"
+          }
           style={{ cursor: "zoom-in" }}
         >
           <Card.Img variant="top" src={props.imgPath} alt={props.title} />
@@ -111,6 +115,30 @@ function ProjectCards(props) {
           >
             {props.description}
           </p>
+
+          {props.caseStudy && (
+            <div className="case-study-grid text-start mb-3">
+              <div className="case-study-box">
+                <div className="case-study-label">🎯 Problem</div>
+                <div className="case-study-val">{props.caseStudy.problem}</div>
+              </div>
+              <div className="case-study-box">
+                <div className="case-study-label">
+                  {lang === "tr" ? "⚙️ Çözüm Mimarisi" : "⚙️ Architecture"}
+                </div>
+                <div className="case-study-val">
+                  {props.caseStudy.architecture}
+                </div>
+              </div>
+              <div className="case-study-box">
+                <div className="case-study-label">
+                  {lang === "tr" ? "📈 Çıktı & Etki" : "📈 Outcome"}
+                </div>
+                <div className="case-study-val">{props.caseStudy.impact}</div>
+              </div>
+            </div>
+          )}
+
           <div className="d-flex justify-content-center gap-3">
             {props.ghLink && (
               <Button
