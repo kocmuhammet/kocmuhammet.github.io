@@ -38,11 +38,11 @@ function NavBar() {
     <Navbar
       expanded={expand}
       fixed="top"
-      expand="md"
+      expand="lg"
       className={navColour ? "sticky" : "navbar"}
     >
-      <Container>
-        <Navbar.Brand as={Link} to="/" className="d-flex">
+      <Container fluid="xl">
+        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center">
           <img src={logo} className="img-fluid logo" alt="brand" />
         </Navbar.Brand>
         <Navbar.Toggle
@@ -56,11 +56,11 @@ function NavBar() {
           <span></span>
         </Navbar.Toggle>
         <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto" defaultActiveKey="#home">
+          <Nav className="ms-auto align-items-lg-center" defaultActiveKey="#home">
             <Nav.Item>
               <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} />{" "}
-                {lang === "tr" ? "Ana Sayfa" : "Home"}
+                <AiOutlineHome className="nav-icon" />
+                <span>{lang === "tr" ? "Ana Sayfa" : "Home"}</span>
               </Nav.Link>
             </Nav.Item>
 
@@ -70,8 +70,8 @@ function NavBar() {
                 to="/company"
                 onClick={() => updateExpanded(false)}
               >
-                <FaRobot style={{ marginBottom: "2px" }} />{" "}
-                {lang === "tr" ? "Sanal Şirket" : "AI Company"}
+                <FaRobot className="nav-icon" />
+                <span>{lang === "tr" ? "Sanal Şirket" : "AI Company"}</span>
               </Nav.Link>
             </Nav.Item>
 
@@ -81,8 +81,8 @@ function NavBar() {
                 to="/about"
                 onClick={() => updateExpanded(false)}
               >
-                <AiOutlineUser style={{ marginBottom: "2px" }} />{" "}
-                {lang === "tr" ? "Hakkımda" : "About"}
+                <AiOutlineUser className="nav-icon" />
+                <span>{lang === "tr" ? "Hakkımda" : "About"}</span>
               </Nav.Link>
             </Nav.Item>
 
@@ -92,10 +92,8 @@ function NavBar() {
                 to="/project"
                 onClick={() => updateExpanded(false)}
               >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
-                {lang === "tr" ? "Projelerim" : "Projects"}
+                <AiOutlineFundProjectionScreen className="nav-icon" />
+                <span>{lang === "tr" ? "Projelerim" : "Projects"}</span>
               </Nav.Link>
             </Nav.Item>
 
@@ -105,10 +103,8 @@ function NavBar() {
                 to="/sertifika"
                 onClick={() => updateExpanded(false)}
               >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
-                {lang === "tr" ? "Sertifikalarım" : "Certificates"}
+                <AiOutlineFundProjectionScreen className="nav-icon" />
+                <span>{lang === "tr" ? "Sertifikalarım" : "Certificates"}</span>
               </Nav.Link>
             </Nav.Item>
 
@@ -118,8 +114,8 @@ function NavBar() {
                 to="/resume"
                 onClick={() => updateExpanded(false)}
               >
-                <CgFileDocument style={{ marginBottom: "2px" }} />{" "}
-                {lang === "tr" ? "CV" : "Resume"}
+                <CgFileDocument className="nav-icon" />
+                <span>{lang === "tr" ? "CV" : "Resume"}</span>
               </Nav.Link>
             </Nav.Item>
 
@@ -129,12 +125,13 @@ function NavBar() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <ImBlog style={{ marginBottom: "2px" }} /> Blog
+                <ImBlog className="nav-icon" />
+                <span>Blog</span>
               </Nav.Link>
             </Nav.Item>
 
             {/* Hızlı Komut Paleti Kısayol Rozeti */}
-            <Nav.Item className="d-none d-lg-flex align-items-center ms-2">
+            <Nav.Item className="d-none d-xl-flex align-items-center ms-2">
               <span
                 className="navbar-kbd-hint"
                 onClick={() =>
@@ -160,8 +157,8 @@ function NavBar() {
                 className="fork-btn-inner"
                 title={lang === "tr" ? "Switch to English" : "Türkçe'ye Geç"}
               >
-                <MdLanguage style={{ fontSize: "1.2em", marginBottom: "2px" }} />{" "}
-                {lang === "tr" ? "EN" : "TR"}
+                <MdLanguage style={{ fontSize: "1.15em" }} />
+                <span>{lang === "tr" ? "EN" : "TR"}</span>
               </Button>
             </Nav.Item>
 
@@ -173,8 +170,8 @@ function NavBar() {
                 rel="noreferrer"
                 className="fork-btn-inner"
               >
-                <AiFillGithub style={{ fontSize: "1.2em" }} />{" "}
-                {lang === "tr" ? "Profilim" : "GitHub"}
+                <AiFillGithub style={{ fontSize: "1.15em" }} />
+                <span>{lang === "tr" ? "Profilim" : "GitHub"}</span>
               </Button>
             </Nav.Item>
           </Nav>

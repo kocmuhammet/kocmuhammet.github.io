@@ -77,24 +77,29 @@ button:focus {
 /* Navbar Section */
 /* --------- */
 .sticky {
-  background-color: rgba(9, 9, 11, 0.82) !important;
+  background-color: rgba(9, 9, 11, 0.86) !important;
   transition: all 0.3s ease-out 0s !important;
   box-shadow: 0px 8px 20px 0px rgba(0, 0, 0, 0.35) !important;
   backdrop-filter: blur(14px) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  width: 100% !important; 
-  z-index: 9999 !important; 
+  width: 100% !important;
+  z-index: 9999 !important;
 }
 
 .navbar {
   position: fixed !important;
   transition: all 0.3s ease-out 0s !important;
-  padding: 0.3rem 2rem !important;
-  font-size: 1.2rem !important;
-  width: 100% !important; 
-  z-index: 9999 !important; 
+  padding: 0.45rem 1.2rem !important;
+  font-size: 1rem !important;
+  width: 100% !important;
+  z-index: 9999 !important;
   top: 0;
   left: 0;
+  pointer-events: none;
+}
+
+.navbar * {
+  pointer-events: auto;
 }
 
 .navbar-toggler {
@@ -147,10 +152,10 @@ button:focus {
   opacity: 0.9 !important;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .navbar {
-    padding: 1rem 2rem !important;
-    font-size: 1.4rem !important;
+    padding: 0.8rem 1.4rem !important;
+    font-size: 1.15rem !important;
     background-color: rgba(9, 9, 11, 0.95) !important;
     backdrop-filter: blur(12px) !important;
   }
@@ -168,43 +173,41 @@ button:focus {
   width: auto !important;
 }
 
-.navbar-nav .nav-link {
-  color: #F8FAFC !important;
-  padding-right: 1rem !important;
-  padding-left: 1rem !important;
-}
-
-.nav-link {
-  padding: 0.8rem 1rem !important;
-}
-
-@media (max-width: 767px) {
-  .nav-link {
-    padding: 0.7rem 1rem !important;
-  }
-}
-
 .navbar-nav .nav-item {
   position: relative;
-  margin-left: 20px;
+  margin-left: 6px;
+  display: flex;
+  align-items: center;
 }
 
-.navbar-nav .nav-item a {
+.navbar-nav .nav-link {
+  color: #F8FAFC !important;
+  padding: 0.55rem 0.7rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  font-size: 0.96rem !important;
   font-weight: 400;
   transition: all 0.3s ease-out 0s;
   position: relative;
   z-index: 1;
 }
 
+.nav-icon {
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
 .navbar-nav .nav-item a::after {
   content: "";
-  position: relative;
+  position: absolute;
   display: block;
-  height: 5px;
+  height: 3px;
   width: 0;
   border-radius: 16px;
   background: #c084fc;
-  bottom: 1px;
+  bottom: 2px;
   left: 0;
   z-index: -1;
   transition: all 0.3s ease-out 0s;
@@ -212,6 +215,27 @@ button:focus {
 
 .navbar-nav .nav-item a:hover::after {
   width: 100%;
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background-color: #18181B !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.6);
+  }
+
+  .navbar-nav .nav-item {
+    margin-left: 0;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.65rem 0.8rem !important;
+  }
 }
 
 /* --------- */
@@ -549,7 +573,7 @@ button:focus {
   color: #F8FAFC !important;
   font-size: 2.3em !important;
   font-weight: 600 !important;
-  padding-top: 10px !important;
+  padding-top: 6px !important;
 }
 
 /* --------- */
@@ -745,17 +769,22 @@ button:focus {
 }
 
 .fork-btn {
-  font-size: 1.1em !important;
-  padding-top: 10px !important;
+  font-size: 0.95rem !important;
+  padding-top: 0 !important;
+  margin-left: 6px;
 }
 
 .fork-btn-inner {
-  line-height: 1.4em !important;
+  line-height: 1.3em !important;
   background-color: rgba(126, 34, 206, 0.45) !important;
   border-color: rgba(192, 132, 252, 0.3) !important;
-  padding: 0.25rem 1.1rem !important;
+  padding: 0.38rem 0.85rem !important;
   vertical-align: middle !important;
   text-align: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
 }
 
 .fork-btn-inner:hover {
@@ -765,23 +794,6 @@ button:focus {
 
 .fork-btn-inner::after {
   display: none !important;
-}
-
-/* Mobil Menü Açıldığında (Collapse) Arka Plan */
-@media (max-width: 767px) {
-  .navbar-collapse {
-    background-color: #18181B !important;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 1rem;
-    border-radius: 12px;
-    margin-top: 10px;
-    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.6);
-  }
-  
-  .navbar-nav .nav-item {
-    margin-left: 0;
-    margin-bottom: 10px;
-  }
 }
 
 /* Masaüstü için daktilo yazısı boşlukları */
@@ -813,8 +825,8 @@ button:focus {
 
 .home-logo-img:hover,
 .myAvtar img:hover {
-  transform: scale(1.05) rotate(2deg) !important; 
-  box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.65) !important; 
+  transform: scale(1.05) rotate(2deg) !important;
+  box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.65) !important;
   cursor: pointer;
 }
 
@@ -826,7 +838,7 @@ button:focus {
     padding-top: 0% !important;
   }
 
-  .heading, 
+  .heading,
   .heading-name {
     padding-left: 0 !important;
     text-align: center !important;
@@ -840,14 +852,14 @@ button:focus {
 
   .Typewriter__wrapper {
     position: relative !important;
-    width: 100% !important; 
+    width: 100% !important;
     margin: 0 auto;
     left: 0 !important;
-    font-size: 1.2rem !important; 
+    font-size: 1.2rem !important;
   }
 
   .Typewriter__cursor {
-    display: inline-block !important; 
+    display: inline-block !important;
   }
 
   .home-logo-img {
@@ -856,13 +868,13 @@ button:focus {
 
   .myAvtar {
     justify-content: center !important;
-    display: flex !important; 
+    display: flex !important;
     padding-top: 2em !important;
     padding-bottom: 2em !important;
   }
 
   .myAvtar img {
-    max-height: 250px !important; 
+    max-height: 250px !important;
     width: auto;
     margin: 0 auto;
     display: block;
@@ -895,7 +907,7 @@ button:focus {
     align-items: center !important;
   }
 
-  .tech-icons img, 
+  .tech-icons img,
   .tech-icons svg {
     max-height: 40px !important;
     width: auto !important;
@@ -924,13 +936,6 @@ button:focus {
   position: relative !important;
   z-index: 999 !important;
   pointer-events: auto !important;
-}
-
-.navbar {
-  pointer-events: none;
-}
-.navbar * {
-  pointer-events: auto;
 }
 
 /* ========================================= */
@@ -1039,7 +1044,6 @@ button:focus {
   box-shadow: 0 14px 32px rgba(168, 85, 247, 0.16) !important;
 }
 
-/* Takvimdeki beyaz boş günleri koyu Obsidian Zinc tonuna çevirir */
 .react-activity-calendar rect[data-level="0"] {
   fill: #27272A !important;
   stroke: rgba(255, 255, 255, 0.04) !important;
@@ -1061,7 +1065,6 @@ button:focus {
   fill: #c084fc !important;
 }
 
-/* Alt bilgi ve ay yazıları */
 .react-activity-calendar text,
 .react-activity-calendar footer {
   fill: #CBD5E1 !important;
@@ -1179,8 +1182,6 @@ button:focus {
   backdrop-filter: blur(14px);
   z-index: 10050 !important;
 }
-
-
 
 /* ========================================= */
 /* PROJE TEKNOLOJİ ROZETLERİ & FİLTRE BAR    */
@@ -1357,7 +1358,6 @@ button:focus {
   transform: translateY(-2px);
 }
 
-/* Yumuşak Giriş Animasyonu */
 .project-card,
 .certificate-glass-card,
 .hero-code-card {
@@ -1374,7 +1374,6 @@ button:focus {
     transform: translateY(0);
   }
 }
-
 
 /* ========================================= */
 /* MOBİL YATAY KAYMA & TAŞMA KESİN ÇÖZÜMÜ    */
@@ -1418,7 +1417,6 @@ body,
     word-wrap: break-word !important;
   }
 
-  /* Kod kartının ekran dışına taşmasını önler */
   .hero-code-card {
     max-width: 100% !important;
     margin: 15px 0 0 0 !important;
@@ -1431,7 +1429,6 @@ body,
     word-break: break-word !important;
   }
 
-  /* GitHub takviminin ekranı genişletmesini engeller */
   .github-calendar-container {
     max-width: 100% !important;
     padding: 16px 10px !important;
@@ -1439,14 +1436,13 @@ body,
   }
 }
 
-
 /* ========================================= */
 /* YAPAY ZEKA SOHBET BOTU (AI CHAT WIDGET)   */
 /* ========================================= */
 .ai-chatbot-wrapper {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 18px;
+  right: 18px;
   z-index: 9999;
   display: flex;
   flex-direction: column;
@@ -1458,13 +1454,13 @@ body,
   color: #ffffff;
   border: 1px solid rgba(192, 132, 252, 0.55);
   border-radius: 50px;
-  padding: 12px 20px;
+  padding: 9px 15px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   font-weight: 600;
-  font-size: 0.95rem;
-  box-shadow: 0 10px 28px rgba(147, 51, 234, 0.45);
+  font-size: 0.84rem;
+  box-shadow: 0 8px 22px rgba(147, 51, 234, 0.42);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -1665,11 +1661,11 @@ body,
 
 @media (max-width: 576px) {
   .ai-chatbot-wrapper {
-    bottom: 16px;
-    right: 16px;
+    bottom: 14px;
+    right: 14px;
   }
   .ai-floating-btn {
-    padding: 12px 16px;
+    padding: 9px 14px;
   }
 }
 
@@ -1814,10 +1810,10 @@ body,
 
 .back-to-top-btn {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
-  width: 44px;
-  height: 44px;
+  bottom: 18px;
+  left: 18px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background-color: rgba(24, 24, 27, 0.9);
   color: #c084fc;
@@ -1850,10 +1846,10 @@ body,
     font-size: 0.75rem;
   }
   .back-to-top-btn {
-    bottom: 16px;
-    left: 16px;
-    width: 40px;
-    height: 40px;
+    bottom: 14px;
+    left: 14px;
+    width: 38px;
+    height: 38px;
   }
 }
 
@@ -1865,10 +1861,11 @@ body,
   border: 1px solid rgba(192, 132, 252, 0.35);
   color: #CBD5E1;
   border-radius: 6px;
-  padding: 4px 10px;
-  font-size: 0.78rem;
+  padding: 4px 9px;
+  font-size: 0.76rem;
   font-family: monospace;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 

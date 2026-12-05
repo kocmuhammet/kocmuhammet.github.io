@@ -1,7 +1,7 @@
 .company-section {
   position: relative;
-  padding-top: 110px !important;
-  padding-bottom: 70px !important;
+  padding-top: 86px !important;
+  padding-bottom: 105px !important;
   min-height: 100vh;
   color: #e6edf3;
 }
@@ -13,11 +13,11 @@
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
   color: #34d399;
-  padding: 6px 16px;
+  padding: 5px 15px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .status-dot {
@@ -25,6 +25,7 @@
   height: 9px;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .status-dot.online {
@@ -53,10 +54,10 @@
 
 /* CEO & Departman Kartları */
 .dept-card {
-  background: rgba(22, 27, 34, 0.9);
+  background: rgba(22, 27, 34, 0.92);
   border: 1px solid rgba(139, 92, 246, 0.28);
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px 20px;
   height: 100%;
   transition: all 0.3s ease;
   backdrop-filter: blur(10px);
@@ -80,25 +81,34 @@
 
 .dept-card.ceo-card {
   border: 1px solid rgba(56, 189, 248, 0.5);
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.88));
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.9));
+}
+
+.ceo-status-pill {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+  white-space: nowrap;
 }
 
 .dept-icon-box {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   background: rgba(139, 92, 246, 0.16);
   color: #c084fc;
+  flex-shrink: 0;
 }
 
 .ceo-card .dept-icon-box {
-  width: 52px;
-  height: 52px;
-  font-size: 1.55rem;
+  width: 48px;
+  height: 48px;
+  font-size: 1.45rem;
   background: rgba(56, 189, 248, 0.16);
   color: #38bdf8;
 }
@@ -117,7 +127,7 @@
   border: 1px solid rgba(139, 92, 246, 0.35);
   color: #d8b4fe;
   border-radius: 8px;
-  padding: 5px 10px;
+  padding: 6px 12px;
   font-size: 0.78rem;
   transition: all 0.2s ease;
   cursor: pointer;
@@ -138,12 +148,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 8px 0 18px 0;
+  margin: 6px 0 16px 0;
 }
 
 .org-vertical-line {
   width: 2px;
-  height: 26px;
+  height: 22px;
   background: linear-gradient(to bottom, #38bdf8, #a855f7);
   position: relative;
 }
@@ -180,7 +190,7 @@
   border-radius: 14px;
   font-family: "Fira Code", "Consolas", monospace;
   overflow: hidden;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 .terminal-header {
@@ -204,10 +214,10 @@
 }
 
 .terminal-body {
-  padding: 16px;
-  max-height: 270px;
+  padding: 14px 16px;
+  max-height: 260px;
   overflow-y: auto;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   line-height: 1.6;
 }
 
@@ -237,10 +247,10 @@
   background: linear-gradient(135deg, #7c3aed, #2563eb);
   border: none;
   color: #fff;
-  padding: 10px 22px;
+  padding: 9px 20px;
   border-radius: 10px;
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   transition: all 0.25s ease;
 }
 
@@ -253,4 +263,17 @@
 .sim-btn:disabled {
   opacity: 0.65;
   cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .company-section {
+    padding-top: 84px !important;
+    padding-bottom: 95px !important;
+  }
+  .log-entry {
+    flex-direction: column;
+    gap: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 6px;
+  }
 }

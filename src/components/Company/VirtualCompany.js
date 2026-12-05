@@ -310,7 +310,7 @@ function VirtualCompany() {
     <Container fluid className="company-section">
       <Container>
         {/* Üst Başlık ve Ana Kontrol */}
-        <div className="text-center mb-4">
+        <div className="text-center mb-3">
           <div className="company-header-badge">
             <span className="status-dot online"></span>
             <span>
@@ -340,7 +340,8 @@ function VirtualCompany() {
             style={{
               color: "#94a3b8",
               maxWidth: "740px",
-              margin: "0 auto 22px auto",
+              margin: "0 auto 18px auto",
+              fontSize: "0.96rem",
             }}
           >
             {isTr
@@ -365,34 +366,34 @@ function VirtualCompany() {
         </div>
 
         {/* TEPE DÜĞÜM: CEO & GENEL KOORDİNATÖR */}
-        <Row className="justify-content-center mt-4">
-          <Col lg={8} md={10}>
+        <Row className="justify-content-center mt-3">
+          <Col lg={9} md={11}>
             <div
               className={`dept-card ceo-card ${
                 activeAgent === "ceo" ? "active-working" : ""
               }`}
             >
               <div>
-                <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                   <div className="d-flex align-items-center gap-3">
                     <div className="dept-icon-box">
                       <FaCrown />
                     </div>
                     <div>
-                      <h4 className="mb-0 fw-bold">
+                      <h4 className="mb-0 fw-bold" style={{ fontSize: "1.2rem" }}>
                         {isTr
                           ? "CEO & Genel Koordinatör (Orkestratör)"
                           : "CEO & Chief Coordinator (Orchestrator)"}
                       </h4>
                       <small style={{ color: "#38bdf8" }}>
-                        Gemini 2.5 Flash • Multi-Agent Router • Telegram Command Bridge
+                        Gemini 3.5 Flash-Lite • Multi-Agent Router • Telegram Command Bridge
                       </small>
                     </div>
                   </div>
                   <Badge
                     bg={activeAgent === "ceo" ? "warning" : "info"}
                     text="dark"
-                    className="px-3 py-2"
+                    className="ceo-status-pill"
                   >
                     {activeAgent === "ceo"
                       ? isTr
@@ -404,7 +405,7 @@ function VirtualCompany() {
                   </Badge>
                 </div>
 
-                <p style={{ fontSize: "0.92rem", color: "#cbd5e1" }}>
+                <p style={{ fontSize: "0.9rem", color: "#cbd5e1", marginBottom: "10px" }}>
                   {isTr
                     ? "Muhammet Koç'tan Telegram üzerinden gelen komutları (/durum, /mail_tara, /gorev_ver) analiz ederek ilgili departmanlara iş bölümü yapar. Gece 00:00–08:30 arasında sessiz moda geçerek acil alarmlar dışındaki tüm raporları sabah 08:30 yönetici brifinginde birleştirir."
                     : "Analyzes commands from Muhammet Koç via Telegram (/durum, /mail_tara, /gorev_ver) and delegates tasks across departments. Buffers reports during 00:00–08:30 quiet hours into the 08:30 AM executive briefing."}
@@ -412,7 +413,7 @@ function VirtualCompany() {
               </div>
 
               <div
-                className="d-flex flex-wrap justify-content-between gap-2 pt-3 mt-2"
+                className="d-flex flex-wrap justify-content-between gap-2 pt-2 mt-1"
                 style={{
                   borderTop: "1px solid rgba(255,255,255,0.08)",
                   fontSize: "0.82rem",
