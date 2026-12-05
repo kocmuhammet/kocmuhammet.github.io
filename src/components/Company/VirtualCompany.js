@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { doc, onSnapshot } from "firebase/firestore";
+import { db } from "../../firebaseCompany";
 import { Container, Row, Col, Badge } from "react-bootstrap";
 import {
   FaCrown,
@@ -21,6 +23,7 @@ function VirtualCompany() {
   const isTr = lang === "tr";
 
   const [isSimulating, setIsSimulating] = useState(false);
+  const [isLiveConnected, setIsLiveConnected] = useState(false);
   const [activeAgent, setActiveAgent] = useState(null);
   const [metrics, setMetrics] = useState({
     portfolioPing: "38 ms",
@@ -63,6 +66,41 @@ function VirtualCompany() {
         : "Secret & API key leak scan clean. Chat ID authorization firewall active.",
     },
   ]);
+
+  // Firebase Firestore Canlı Telemetri Dinleyicisi (sanal_sirket.py ile senkronize)
+  useEffect(() => {
+    const unsub = onSnapshot(
+      doc(db, "virtual_company", "live_status"),
+      (snapshot) => {
+        if (snapshot.exists()) {
+          const data = snapshot.data();
+          setIsLiveConnected(true);
+
+          if (data.activeAgent !== undefined) {
+            setActiveAgent(data.activeAgent);
+          }
+
+          if (data.metrics || data.lastSync) {
+            setMetrics((prev) => ({
+              ...prev,
+              ...(data.metrics || {}),
+              lastSync: data.lastSync || prev.lastSync,
+            }));
+          }
+
+          if (Array.isArray(data.logs) && data.logs.length > 0) {
+            setLogs(data.logs.slice(-18).reverse());
+          }
+        }
+      },
+      (err) => {
+        setIsLiveConnected(false);
+        console.warn("Firestore telemetri beklemede (Simülasyon modu aktif):", err.message);
+      }
+    );
+
+    return () => unsub();
+  }, []);
 
   const appendLog = (agent, msg) => {
     const now = new Date().toLocaleTimeString("tr-TR", { hour12: false });
@@ -276,7 +314,11 @@ function VirtualCompany() {
           <div className="company-header-badge">
             <span className="status-dot online"></span>
             <span>
-              {isTr
+              {isLiveConnected
+                ? isTr
+                  ? "Firebase Canlı Telemetri Bağlı • CEO + 6 Departman"
+                  : "Firebase Live Telemetry Connected • CEO + 6 Depts"
+                : isTr
                 ? "CEO + 6 Otonom Departman • 7/24 Aktif Mimari"
                 : "CEO + 6 Autonomous Departments • 24/7 Architecture"}
             </span>
@@ -845,7 +887,9 @@ function VirtualCompany() {
               <FaTerminal className="me-2" />
               kocai_orchestrator.log — Multi-Department Telemetry
             </small>
-            <small style={{ color: "#34d399" }}>● LIVE</small>
+            <small style={{ color: "#34d399" }}>
+              {isLiveConnected ? "● FIRESTORE LIVE" : "● LIVE"}
+            </small>
           </div>
           <div className="terminal-body">
             {logs.map((item, idx) => (
