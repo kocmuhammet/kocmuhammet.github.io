@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { BsRobot, BsSend, BsXLg } from "react-icons/bs";
+import { BsRobot, BsSend, BsXLg, BsArrowClockwise } from "react-icons/bs";
 import { useLanguage } from "../LanguageContext";
 
 function AiChatBot() {
@@ -11,14 +11,13 @@ function AiChatBot() {
 
   const initialMessage =
     lang === "tr"
-      ? "Merhaba! 👋 Ben Muhammet'in sanal portföy asistanıyım. Eğitim geçmişi, staj deneyimleri, geliştirdiği projeler veya teknik becerileri hakkında merak ettiklerini sorabilirsin."
-      : "Hi there! 👋 I'm Muhammet's virtual portfolio assistant. Ask me anything about his education, internships, software projects, or tech stack.";
+      ? "Merhaba! 👋 Ben Muhammet'in portföy asistanıyım. Eğitimi, CallMetric AI ve VBT stajları, projeleri (Nexus KDS, Isıl Konfor, Avukat Sitesi vb.), kullandığı diller veya iletişim bilgileri hakkında her şeyi sorabilirsin!"
+      : "Hi there! 👋 I'm Muhammet's portfolio assistant. Ask me anything about his education, internships (CallMetric AI, VBT), projects (Nexus DSS, Thermal Comfort App), tech stack, or contact details!";
 
   const [messages, setMessages] = useState([
     { sender: "bot", text: initialMessage },
   ]);
 
-  // Dil değiştiğinde ilk karşılama mesajını güncelle
   useEffect(() => {
     setMessages((prev) => {
       if (prev.length === 1 && prev[0].sender === "bot") {
@@ -36,75 +35,151 @@ function AiChatBot() {
     lang === "tr"
       ? [
           "Muhammet kimdir?",
-          "Öne çıkan projeleri neler?",
-          "Staj deneyimleri neler?",
-          "Hangi teknolojileri kullanıyor?",
-          "Nasıl iletişime geçebilirim?",
+          "Projeleri neler?",
+          "Staj deneyimleri",
+          "Hangi dilleri biliyor?",
+          "Sertifikaları neler?",
+          "Nasıl ulaşabilirim?",
         ]
       : [
           "Who is Muhammet?",
-          "What are his top projects?",
-          "Internship experience?",
-          "What is his tech stack?",
-          "How can I contact him?",
+          "Top projects?",
+          "Internship experience",
+          "Tech stack?",
+          "Certificates?",
+          "Contact info",
         ];
 
-  const getBotResponse = (query) => {
-    const q = query.toLowerCase();
+  // Türkçe karakterleri sadeleştirerek yazım farklılıklarını tolere eder
+  const normalizeText = (text) => {
+    return text
+      .toLowerCase()
+      .replace(/ğ/g, "g")
+      .replace(/ü/g, "u")
+      .replace(/ş/g, "s")
+      .replace(/ı/g, "i")
+      .replace(/İ/g, "i")
+      .replace(/ö/g, "o")
+      .replace(/ç/g, "c")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .trim();
+  };
 
-    if (lang === "tr") {
-      if (q.includes("kim") || q.includes("hakkında") || q.includes("eğitim") || q.includes("okul") || q.includes("üniversite")) {
-        return "Muhammet Koç, Muğla Sıtkı Koçman Üniversitesi Bilişim Sistemleri Mühendisliği son sınıf öğrencisidir. Backend mimarileri, karar destek/optimizasyon sistemleri, mobil uygulama geliştirme (Flutter) ve modern web arayüzleri üzerine uzmanlaşmaktadır.";
+  // Puanlama tabanlı kapsamlı bilgi bankası
+  const knowledgeBase = [
+    {
+      keywords: ["merhaba", "selam", "hi", "hello", "hey", "nasilsin", "gunaydin", "iyi aksamlar"],
+      weight: 2,
+      tr: "Merhaba! 👋 Hoş geldin. Muhammet'in projeleri, staj deneyimleri, üniversite eğitimi veya teknik yetkinlikleri hakkında merak ettiklerini sorabilirsin.",
+      en: "Hello! 👋 Welcome. Feel free to ask about Muhammet's software projects, internships, education, or technical skills.",
+    },
+    {
+      keywords: ["kim", "hakkinda", "tanit", "kendini", "muhammet", "nereli", "yas", "memleket", "istanbul", "mugla", "who", "about"],
+      weight: 2,
+      tr: "Muhammet Koç, Muğla Sıtkı Koçman Üniversitesi Bilişim Sistemleri Mühendisliği son sınıf öğrencisidir (İstanbul / Muğla). Backend mimarileri, karar destek/optimizasyon sistemleri, Flutter mobil uygulamalar ve modern web geliştirme alanlarında ürünler inşa etmektedir.",
+      en: "Muhammet Koç is a senior Information Systems Engineering student at Muğla Sıtkı Koçman University. He specializes in backend architectures, decision support optimization systems, Flutter mobile apps, and modern web development.",
+    },
+    {
+      keywords: ["egitim", "okul", "universite", "bolum", "mezun", "lise", "okuyor", "sinif", "education", "university", "degree", "study"],
+      weight: 3,
+      tr: "🎓 Eğitim Bilgileri:\n• Muğla Sıtkı Koçman Üniversitesi – Bilişim Sistemleri Mühendisliği (Lisans, Son Sınıf)\n• Bostaniçi Mesleki ve Teknik Anadolu Lisesi – Bilişim Teknolojileri Bölümü Mezunu",
+      en: "🎓 Education:\n• Muğla Sıtkı Koçman University – B.Sc. in Information Systems Engineering (Senior)\n• Bostaniçi Vocational & Technical High School – Information Technologies",
+    },
+    {
+      keywords: ["nexus", "lojistik", "kds", "karar destek", "afad", "kurye", "optimizasyon", "ahp", "topsis", "tsp", "logistics", "dss"],
+      weight: 4,
+      tr: "🚀 Nexus Bütünleşik Lojistik Karar Destek Platformu:\nPython ve Streamlit ile geliştirilmiş çok modüllü bir KDS sistemidir. AFAD acil durum lojistiği, şehir içi kurye rota optimizasyonu (TSP), şehirler arası kargo ve tıbbi soğuk zincir taşımacılığı için AHP, TOPSIS ve K-Means algoritmalarını kullanır.\n🔗 Canlı Demo: nexuskds.streamlit.app",
+      en: "🚀 Nexus Integrated Logistics DSS:\nA multi-module Python & Streamlit decision support platform implementing AHP, TOPSIS, TSP routing optimization, and K-Means clustering for disaster relief, urban couriers, and medical cold-chain transport.\n🔗 Live Demo: nexuskds.streamlit.app",
+    },
+    {
+      keywords: ["isil", "konfor", "giyim", "kiyafet", "hava", "akilli saat", "biyometrik", "flutter", "mobil", "uygulama", "thermal", "comfort", "mobile", "app"],
+      weight: 4,
+      tr: "📱 Kişiselleştirilmiş Isıl Konfor Rehberi:\nFlutter, Dart, Riverpod ve Firebase kullanılarak geliştirilen yapay zeka destekli mobil uygulamadır. Open-Meteo hava durumu verileri ile biyometrik/giyilebilir cihaz verilerini ASHRAE 55 standartlarına göre analiz ederek kişiye özel kıyafet tavsiyesi sunar.",
+      en: "📱 Personalized Thermal Comfort Guide:\nA Flutter & Firebase mobile application that combines real-time Open-Meteo weather metrics and wearable biometric data using an ASHRAE 55-inspired model to recommend daily outfits.",
+    },
+    {
+      keywords: ["avukat", "hukuk", "zehra", "web sitesi", "kurumsal", "law", "attorney", "lawyer", "website"],
+      weight: 4,
+      tr: "⚖️ Avukat Web Sitesi (zehrabegumyildiz.av.tr):\nHukuk blogu, uzmanlık alanları tanıtımı ve müvekkil iletişim modüllerinden oluşan 3 modüllü, mobil uyumlu kurumsal web arayüzüdür.",
+      en: "⚖️ Corporate Law Website (zehrabegumyildiz.av.tr):\nA responsive 3-module corporate legal website featuring a legal blog, practice area overviews, and client contact channels.",
+    },
+    {
+      keywords: ["seri pazar", "seripazar", "ikinci el", "pazaryeri", "ilan", "marketplace"],
+      weight: 4,
+      tr: "🛒 Seri Pazar (seripazar.vercel.app):\nFirebase tabanlı altyapı, çoklu fotoğraf galerisi, kategori/fiyat filtreleme, gizli yönetici paneli ve WhatsApp hızlı sipariş entegrasyonuna sahip ikinci el ilan platformudur.",
+      en: "🛒 Seri Pazar (seripazar.vercel.app):\nA Firebase-backed secondhand marketplace with multi-photo carousels, category/price filtering, an admin panel, and instant WhatsApp order links.",
+    },
+    {
+      keywords: ["proje", "projeler", "calisma", "neler yapti", "uygulamalar", "portfoy", "github", "project", "projects", "portfolio", "built"],
+      weight: 2,
+      tr: "📂 Öne Çıkan Projeleri:\n1. Nexus Bütünleşik Lojistik Karar Destek Platformu (Python, Streamlit)\n2. Kişiselleştirilmiş Isıl Konfor Rehberi (Flutter, Firebase)\n3. Avukat Web Sitesi (zehrabegumyildiz.av.tr)\n4. Seri Pazar İkinci El Pazaryeri (seripazar.vercel.app)\n5. C# Şehiriçi Ulaşım & Sinema Büfe Sistemleri ve Python Görüntü İşleme.",
+      en: "📂 Featured Projects:\n1. Nexus Integrated Logistics DSS (Python, Streamlit)\n2. Personalized Thermal Comfort Guide (Flutter, Firebase)\n3. Corporate Law Website (zehrabegumyildiz.av.tr)\n4. Seri Pazar Marketplace (seripazar.vercel.app)\n5. C# Urban Transit & POS Systems and Python Image Processing.",
+    },
+    {
+      keywords: ["staj", "deneyim", "is", "tecrube", "callmetric", "auzef", "vbt", "vaski", "calisti", "sirket", "intern", "internship", "experience", "work", "company"],
+      weight: 3,
+      tr: "💼 Staj & İş Deneyimleri:\n• CallMetric AI (Yazılım Ar-Ge Stajyeri): C# backend kod incelemeleri, KVKK uyumlu veri maskeleme ve QA test senaryoları.\n• İstanbul Üniversitesi AUZEF (Sistem Uzmanı Stajyeri): Sunucu/sanal makine kurulumu, yetkilendirme ve anlık bildirim sistemleri.\n• VBT Yazılım A.Ş. (Yazılım Stajyeri): Veritabanı, web/mobil geliştirme ve ağ altyapısı.\n• VASKİ Bilgi İşlem (Teknik Servis Stajyeri): Donanım/yazılım destek.",
+      en: "💼 Work & Internship Experience:\n• CallMetric AI (Software R&D Intern): C# backend code reviews, KVKK data masking, and QA test suites.\n• Istanbul University AUZEF (Systems Specialist Intern): Server/VM setup, permissions, and notification systems.\n• VBT Software Inc. (Software Intern): Databases, web/mobile development, and networking.\n• VASKİ IT Dept. (IT Support Intern): Hardware & software troubleshooting.",
+    },
+    {
+      keywords: ["teknoloji", "dil", "diller", "beceri", "yetenek", "stack", "arac", "csharp", "c", "python", "javascript", "react", "sql", "firebase", "git", "tech", "skill", "skills", "language", "tools"],
+      weight: 3,
+      tr: "🛠️ Teknik Beceri Seti:\n• Programlama Dilleri: C#, Python, JavaScript, Dart, C, SQL, Java, HTML5, CSS3\n• Çatılar & Platformlar: Flutter, React, Node.js, Streamlit, .NET\n• Veritabanı & Araçlar: SQL Server, MySQL, Firebase, Git/GitHub, Android Studio, VS Code",
+      en: "🛠️ Technical Stack:\n• Languages: C#, Python, JavaScript, Dart, C, SQL, Java, HTML5, CSS3\n• Frameworks: Flutter, React, Node.js, Streamlit, .NET\n• Databases & Tools: SQL Server, MySQL, Firebase, Git/GitHub, Android Studio, VS Code",
+    },
+    {
+      keywords: ["sertifika", "kurs", "btk", "udemy", "belge", "certificate", "certificates", "course", "courses"],
+      weight: 3,
+      tr: "🏅 Sertifikalar & Eğitimler:\n• VBT Yazılım A.Ş. Staj Tamamlama Sertifikası\n• BTK Akademi: İşletim Sistemlerine Giriş, HTML5 ile Web Geliştirme\n• Udemy: Veri Yapıları ve Algoritmalar, Geliştirerek C# Öğrenimi, C Programlama, Python ile Makine Öğrenmesi",
+      en: "🏅 Certificates & Courses:\n• VBT Software Inc. Internship Completion Certificate\n• BTK Akademi: Intro to Operating Systems, HTML5 Web Development\n• Udemy: Data Structures & Algorithms, Applied C#, C Programming, Machine Learning with Python",
+    },
+    {
+      keywords: ["hobi", "bos zaman", "ilgi", "oyun", "kamp", "seyahat", "blog", "hobby", "hobbies", "interests"],
+      weight: 3,
+      tr: "🎯 İlgi Alanları & Hobiler:\nKodlama dışında bilgisayar oyunları oynamayı, teknik blog yazıları kaleme almayı, yeni yerler keşfetmeyi ve doğada kamp yapmayı seviyor.",
+      en: "🎯 Hobbies & Interests:\nOutside of coding, Muhammet enjoys gaming, writing technical blog posts, traveling, and camping in nature.",
+    },
+    {
+      keywords: ["iletisim", "ulas", "linkedin", "mail", "eposta", "mesaj", "cv", "ozgecmis", "teklif", "ise alim", "contact", "reach", "email", "resume", "hire"],
+      weight: 3,
+      tr: "📬 İletişim & CV:\n• LinkedIn: linkedin.com/in/muhammetkoc0\n• GitHub: github.com/kocmuhammet\n• Sayfanın en altındaki 'Doğrudan Mesaj Gönder' formunu doldurabilir veya üst menüdeki CV sekmesinden özgeçmişini inceleyip indirebilirsin.",
+      en: "📬 Contact & Resume:\n• LinkedIn: linkedin.com/in/muhammetkoc0\n• GitHub: github.com/kocmuhammet\n• You can use the 'Send a Direct Message' form at the bottom of the page or view/download his CV from the Resume tab above.",
+    },
+  ];
+
+  const getBotResponse = (rawQuery) => {
+    const normalizedQuery = normalizeText(rawQuery);
+    const queryWords = normalizedQuery.split(/\s+/).filter((w) => w.length > 1);
+
+    let bestMatch = null;
+    let highestScore = 0;
+
+    for (const item of knowledgeBase) {
+      let score = 0;
+      for (const kw of item.keywords) {
+        if (normalizedQuery.includes(kw)) {
+          score += item.weight * 2;
+        } else {
+          for (const word of queryWords) {
+            if (word.startsWith(kw) || (kw.length > 3 && kw.startsWith(word))) {
+              score += item.weight;
+            }
+          }
+        }
       }
-      if (q.includes("nexus") || q.includes("lojistik") || q.includes("karar destek")) {
-        return "🚀 Nexus Bütünleşik Lojistik Karar Destek Platformu: Python ve Streamlit ile geliştirdiği çok modüllü bir KDS sistemidir. AFAD acil durum lojistiği, şehir içi kurye rota optimizasyonu (TSP), şehirler arası kargo ve tıbbi soğuk zincir taşımacılığı için AHP, TOPSIS ve K-Means algoritmalarını içerir. Canlı demo: nexuskds.streamlit.app";
+      if (score > highestScore) {
+        highestScore = score;
+        bestMatch = item;
       }
-      if (q.includes("ısıl") || q.includes("konfor") || q.includes("mobil") || q.includes("flutter")) {
-        return "📱 Kişiselleştirilmiş Isıl Konfor Rehberi: Flutter, Dart, Riverpod ve Firebase kullanarak geliştirdiği yapay zeka destekli mobil uygulamadır. Open-Meteo anlık hava durumu verileri ile biyometrik/giyilebilir cihaz verilerini analiz ederek kişiye özel günlük kıyafet önerileri sunar.";
-      }
-      if (q.includes("proje") || q.includes("çalışma") || q.includes("neler yapt")) {
-        return "Muhammet'in öne çıkan projeleri:\n• Nexus Bütünleşik Lojistik Karar Destek Sistemi (Python, Streamlit, AHP/TOPSIS/TSP)\n• Kişiselleştirilmiş Isıl Konfor Rehberi (Flutter, Dart, Firebase)\n• Avukat Zehra Begüm Yıldız Kurumsal Web Sitesi (zehrabegumyildiz.av.tr)\n• Seri Pazar İkinci El Pazaryeri (seripazar.vercel.app)\n• C# Şehiriçi Ulaşım, Sinema Büfe ve Python Görüntü İşleme uygulamaları.";
-      }
-      if (q.includes("staj") || q.includes("deneyim") || q.includes("iş") || q.includes("callmetric") || q.includes("vbt")) {
-        return "💼 Staj & İş Deneyimleri:\n• CallMetric AI (Yazılım Ar-Ge Stajyeri): C# backend kod incelemeleri, KVKK uyumlu veri maskeleme ve QA test senaryoları.\n• İstanbul Üniversitesi AUZEF (Sistem Uzmanı Stajyeri): Sanal makine/sunucu kurulumu ve yetkilendirme yönetimi.\n• VBT Yazılım A.Ş. (Stajyer Öğrenci): Veritabanı, web/mobil geliştirme ve ağ altyapısı çalışmaları.";
-      }
-      if (q.includes("teknoloji") || q.includes("dil") || q.includes("beceri") || q.includes("stack") || q.includes("araç")) {
-        return "🛠️ Teknik Yığını:\n• Diller: C#, Python, JavaScript, Dart, C, SQL, Java, HTML5/CSS3\n• Çatılar & Araçlar: Flutter, React, Node.js, Streamlit, Firebase, SQL Server, MySQL, Git/GitHub.";
-      }
-      if (q.includes("iletişim") || q.includes("ulaş") || q.includes("linkedin") || q.includes("github") || q.includes("cv")) {
-        return "📬 Muhammet'e LinkedIn (linkedin.com/in/muhammetkoc0) veya GitHub (github.com/kocmuhammet) üzerinden doğrudan ulaşabilir, üst menüdeki CV sekmesinden özgeçmişini inceleyip indirebilirsin.";
-      }
-      if (q.includes("merhaba") || q.includes("selam")) {
-        return "Merhaba! Sana nasıl yardımcı olabilirim? Projeleri, stajları veya kullandığı teknolojiler hakkında soru sorabilirsin.";
-      }
-      return "Bu konuda kesin detay elimde yok ama Muhammet'in Nexus KDS, Isıl Konfor Mobil Uygulaması, staj deneyimleri veya teknik yetkinlikleri hakkında bilgi verebilirim. Aşağıdaki hızlı sorulardan birini seçebilirsin!";
-    } else {
-      if (q.includes("who") || q.includes("about") || q.includes("education") || q.includes("university")) {
-        return "Muhammet Koç is a senior Information Systems Engineering student at Muğla Sıtkı Koçman University, focusing on backend architectures, decision support optimization systems, Flutter mobile apps, and modern web development.";
-      }
-      if (q.includes("nexus") || q.includes("logistics") || q.includes("dss")) {
-        return "🚀 Nexus Integrated Logistics DSS: A multi-module Python & Streamlit decision support system implementing AHP, TOPSIS, TSP, and K-Means algorithms for disaster relief, courier routing, and medical cold-chain transport (nexuskds.streamlit.app).";
-      }
-      if (q.includes("thermal") || q.includes("comfort") || q.includes("mobile") || q.includes("flutter")) {
-        return "📱 Personalized Thermal Comfort Guide: A Flutter & Firebase mobile app combining real-time Open-Meteo weather metrics and wearable biometric data to recommend daily outfits.";
-      }
-      if (q.includes("project") || q.includes("work") || q.includes("portfolio")) {
-        return "Key projects built by Muhammet:\n• Nexus Integrated Logistics DSS (Python, Streamlit)\n• Personalized Thermal Comfort Guide (Flutter, Firebase)\n• Corporate Law Firm Website (zehrabegumyildiz.av.tr)\n• Seri Pazar Secondhand Marketplace (seripazar.vercel.app)\n• C# Urban Transit & Python Image Processing apps.";
-      }
-      if (q.includes("intern") || q.includes("experience") || q.includes("work") || q.includes("callmetric")) {
-        return "💼 Experience:\n• CallMetric AI (Software R&D Intern): C# backend reviews, KVKK data masking, and QA test suites.\n• Istanbul University AUZEF (Systems Specialist Intern): Server & VM administration.\n• VBT Software Inc. (Software Intern): Databases, web/mobile development, and networking.";
-      }
-      if (q.includes("tech") || q.includes("stack") || q.includes("skill") || q.includes("language")) {
-        return "🛠️ Tech Stack:\n• Languages: C#, Python, JavaScript, Dart, C, SQL, Java, HTML5/CSS3\n• Frameworks & Tools: Flutter, React, Node.js, Streamlit, Firebase, SQL Server, MySQL, Git.";
-      }
-      if (q.includes("contact") || q.includes("reach") || q.includes("linkedin") || q.includes("github") || q.includes("resume")) {
-        return "📬 You can connect with Muhammet on LinkedIn (linkedin.com/in/muhammetkoc0) or GitHub (github.com/kocmuhammet), or view/download his CV from the Resume tab above.";
-      }
-      if (q.includes("hi") || q.includes("hello")) {
-        return "Hello! How can I help you today? Feel free to ask about Muhammet's projects, internships, or tech stack.";
-      }
-      return "I can tell you all about Muhammet's software projects (like Nexus DSS & Thermal Comfort App), his R&D internship at CallMetric AI, or his tech stack. Try clicking one of the quick questions below!";
     }
+
+    if (bestMatch && highestScore > 0) {
+      return lang === "tr" ? bestMatch.tr : bestMatch.en;
+    }
+
+    return lang === "tr"
+      ? "Sorunu tam eşleştiremedim ama şu konularda yardımcı olabilirim:\n• Eğitim & Üniversite geçmişi\n• CallMetric AI, AUZEF ve VBT stajları\n• Nexus KDS, Isıl Konfor ve Web projeleri\n• Bildiği yazılım dilleri ve sertifikaları\nAşağıdaki hazır sorulardan birine tıklayabilir veya daha kısa bir anahtar kelimeyle sorabilirsin!"
+      : "I couldn't find an exact match for that, but I can tell you about:\n• Education & University\n• CallMetric AI, AUZEF & VBT internships\n• Nexus DSS, Thermal Comfort & Web projects\n• Programming languages & certificates\nTry clicking one of the quick questions below!";
   };
 
   const sendMessage = (textToSend) => {
@@ -120,7 +195,11 @@ function AiChatBot() {
       const reply = getBotResponse(trimmed);
       setMessages((prev) => [...prev, { sender: "bot", text: reply }]);
       setIsTyping(false);
-    }, 450);
+    }, 350);
+  };
+
+  const handleReset = () => {
+    setMessages([{ sender: "bot", text: initialMessage }]);
   };
 
   const handleSubmit = (e) => {
@@ -130,7 +209,6 @@ function AiChatBot() {
 
   return (
     <div className="ai-chatbot-wrapper">
-      {/* Sohbet Penceresi */}
       {isOpen && (
         <div className="ai-chat-window">
           <div className="ai-chat-header">
@@ -148,13 +226,24 @@ function AiChatBot() {
                 </div>
               </div>
             </div>
-            <button
-              className="ai-close-btn"
-              onClick={() => setIsOpen(false)}
-              aria-label="Kapat"
-            >
-              <BsXLg />
-            </button>
+            <div className="d-flex align-items-center gap-1">
+              <button
+                className="ai-close-btn"
+                onClick={handleReset}
+                title={lang === "tr" ? "Sohbeti Sıfırla" : "Reset Chat"}
+                aria-label="Sıfırla"
+              >
+                <BsArrowClockwise size={17} />
+              </button>
+              <button
+                className="ai-close-btn"
+                onClick={() => setIsOpen(false)}
+                title={lang === "tr" ? "Kapat" : "Close"}
+                aria-label="Kapat"
+              >
+                <BsXLg size={15} />
+              </button>
+            </div>
           </div>
 
           <div className="ai-chat-messages">
@@ -178,7 +267,6 @@ function AiChatBot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Hızlı Soru Çipleri */}
           <div className="ai-quick-chips">
             {quickQuestions.map((q, i) => (
               <button
@@ -192,14 +280,15 @@ function AiChatBot() {
             ))}
           </div>
 
-          {/* Mesaj Yazma Alanı */}
           <form className="ai-chat-input-area" onSubmit={handleSubmit}>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={
-                lang === "tr" ? "Bir soru sorun..." : "Ask a question..."
+                lang === "tr"
+                  ? "Örn: CallMetric stajında ne yaptın?"
+                  : "e.g., What did you do at CallMetric?"
               }
             />
             <button type="submit" aria-label="Gönder">
@@ -209,7 +298,6 @@ function AiChatBot() {
         </div>
       )}
 
-      {/* Sağ Alt Yüzen Sohbet Butonu */}
       <button
         className="ai-floating-btn"
         onClick={() => setIsOpen((prev) => !prev)}
