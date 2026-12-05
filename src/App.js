@@ -15,6 +15,7 @@ import { LanguageProvider } from "./LanguageContext";
 import AiChatBot from "./components/AiChatBot";
 import ScrollEnhancements from "./components/ScrollEnhancements";
 import CommandPalette from "./components/CommandPalette";
+import VirtualCompany from "./components/Company/VirtualCompany";
 
 import "./style.css";
 import "./App.css";
@@ -44,6 +45,7 @@ function App() {
 
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/company" element={<VirtualCompany />} />
             <Route path="/project" element={<Projects />} />
             <Route path="/sertifika" element={<Sertifika />} />
             <Route path="/about" element={<About />} />

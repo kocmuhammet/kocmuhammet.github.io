@@ -1,0 +1,256 @@
+.company-section {
+  position: relative;
+  padding-top: 110px !important;
+  padding-bottom: 70px !important;
+  min-height: 100vh;
+  color: #e6edf3;
+}
+
+.company-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.online {
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse-green 2s infinite;
+}
+
+.status-dot.working {
+  background-color: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+  animation: pulse-amber 0.9s infinite;
+}
+
+@keyframes pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes pulse-amber {
+  0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+  100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+/* CEO & Departman Kartları */
+.dept-card {
+  background: rgba(22, 27, 34, 0.9);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 16px;
+  padding: 20px;
+  height: 100%;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dept-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.65);
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.16);
+}
+
+.dept-card.active-working {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 26px rgba(245, 158, 11, 0.25) !important;
+  transform: translateY(-3px);
+}
+
+.dept-card.ceo-card {
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.88));
+}
+
+.dept-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background: rgba(139, 92, 246, 0.16);
+  color: #c084fc;
+}
+
+.ceo-card .dept-icon-box {
+  width: 52px;
+  height: 52px;
+  font-size: 1.55rem;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+}
+
+.dept-metric-box {
+  background: rgba(9, 13, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.81rem;
+  margin-top: 12px;
+}
+
+.dept-trigger-btn {
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #d8b4fe;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.dept-trigger-btn:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.3);
+  color: #fff;
+}
+
+.dept-trigger-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Organizasyon Akış Bağlantısı */
+.org-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 8px 0 18px 0;
+}
+
+.org-vertical-line {
+  width: 2px;
+  height: 26px;
+  background: linear-gradient(to bottom, #38bdf8, #a855f7);
+  position: relative;
+}
+
+.org-horizontal-bar {
+  width: 72%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), #38bdf8, rgba(168, 85, 247, 0.2));
+  position: relative;
+}
+
+.org-vertical-line.flowing::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+  animation: packet-drop 0.85s infinite linear;
+}
+
+@keyframes packet-drop {
+  0% { top: 0%; opacity: 1; }
+  100% { top: 100%; opacity: 0.2; }
+}
+
+/* Canlı Terminal Konsolu */
+.live-terminal {
+  background: #090d16;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  font-family: "Fira Code", "Consolas", monospace;
+  overflow: hidden;
+  margin-top: 32px;
+}
+
+.terminal-header {
+  background: #161b22;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.terminal-body {
+  padding: 16px;
+  max-height: 270px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.log-entry {
+  margin-bottom: 6px;
+  display: flex;
+  gap: 10px;
+}
+
+.log-time {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.log-agent {
+  color: #38bdf8;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.log-msg {
+  color: #cbd5e1;
+}
+
+/* Ana Kontrol Butonu */
+.sim-btn {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  border: none;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: all 0.25s ease;
+}
+
+.sim-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.4);
+  color: #fff;
+}
+
+.sim-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

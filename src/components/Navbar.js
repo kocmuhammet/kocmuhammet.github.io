@@ -12,6 +12,7 @@ import {
   AiOutlineFundProjectionScreen,
   AiOutlineUser,
 } from "react-icons/ai";
+import { FaRobot } from "react-icons/fa";
 import { CgFileDocument } from "react-icons/cg";
 import { MdLanguage } from "react-icons/md";
 import { useLanguage } from "../LanguageContext";
@@ -60,6 +61,17 @@ function NavBar() {
               <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
                 <AiOutlineHome style={{ marginBottom: "2px" }} />{" "}
                 {lang === "tr" ? "Ana Sayfa" : "Home"}
+              </Nav.Link>
+            </Nav.Item>
+
+            <Nav.Item>
+              <Nav.Link
+                as={Link}
+                to="/company"
+                onClick={() => updateExpanded(false)}
+              >
+                <FaRobot style={{ marginBottom: "2px" }} />{" "}
+                {lang === "tr" ? "Sanal Şirket" : "AI Company"}
               </Nav.Link>
             </Nav.Item>
 
