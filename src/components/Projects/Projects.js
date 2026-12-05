@@ -8,12 +8,43 @@ import hukuk from "../../Assets/Projects/hukuk.png";
 import web from "../../Assets/Projects/web.png";
 import yz from "../../Assets/Projects/yz.jpg";
 import nexus from "../../Assets/Projects/nexus.png";
+import sanalSirketImg from "../../Assets/Projects/sanal-sirket.png";
 
 function Projects() {
   const { lang } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState("all");
 
   const projectsData = [
+    {
+      id: 0,
+      category: "ai",
+      imgPath: sanalSirketImg,
+      titleTr: "Sanal Yapay Zeka Şirketim (CEO + 6 Otonom Departman)",
+      titleEn: "My Virtual AI Company (CEO + 6 Autonomous Departments)",
+      descTr:
+        "CEO orkestratörü liderliğinde 7/24 çalışan çoklu yapay zeka ajan sistemi. Web sitelerinin HTTP/SSL sağlığını izler, Gmail gelen kutusunu tarayıp yanıt taslakları oluşturur, gece sessiz modu ve sabah 08:30 brifingi üretir. Python, Gemini 3.5 Flash-Lite, Telegram Bot API, Firebase Firestore ve React ile canlı senkronize çalışır.",
+      descEn:
+        "A 24/7 multi-agent AI organization led by a CEO orchestrator. Monitors live web app HTTP/SSL health, scans Gmail inbox to draft replies, runs quiet hours with 08:30 AM executive briefings, and streams live telemetry via Python, Gemini 3.5 Flash-Lite, Telegram Bot API, Firebase Firestore, and React.",
+      tags: ["Python", "Gemini AI", "Telegram Bot", "Firebase", "React", "Multi-Agent"],
+      caseStudyTr: {
+        problem:
+          "Web projelerinin kesintisiz izlenmesi, e-posta yanıt taslaklarının hazırlanması ve günlük operasyon takibinin manuel zaman alması.",
+        architecture:
+          "Render bulut sunucusunda çalışan Python çoklu ajan orkestratörü, Gemini 3.5 Flash-Lite, Telegram Bot API ve Firebase Firestore canlı telemetri köprüsü.",
+        impact:
+          "Bilgisayar kapalıyken bile 7/24 kesintisiz izleme, gece sessiz modu, sabah 08:30 yönetici brifingi ve portföy üzerinde canlı sistem izleme sağlandı.",
+      },
+      caseStudyEn: {
+        problem:
+          "Manual overhead in 24/7 website uptime monitoring, priority email drafting, and daily operational tracking.",
+        architecture:
+          "Python multi-agent orchestrator on Render cloud, Gemini 3.5 Flash-Lite, Telegram Bot API, and Firebase Firestore real-time telemetry bridge.",
+        impact:
+          "Achieved 24/7 autonomous monitoring even when offline, quiet-hour buffering, 08:30 AM briefings, and live portfolio telemetry.",
+      },
+      ghLink: "https://github.com/kocmuhammet",
+      demoLink: "https://kocmuhammet.github.io/#/company",
+    },
     {
       id: 1,
       category: "data",
@@ -178,6 +209,7 @@ function Projects() {
 
   const categories = [
     { key: "all", labelTr: "Tümü", labelEn: "All" },
+    { key: "ai", labelTr: "Yapay Zeka & Otomasyon", labelEn: "AI & Automation" },
     { key: "data", labelTr: "Veri & Optimizasyon", labelEn: "Data & Optimization" },
     { key: "mobile", labelTr: "Mobil (Flutter)", labelEn: "Mobile (Flutter)" },
     { key: "web", labelTr: "Web", labelEn: "Web" },
